@@ -1,25 +1,28 @@
-# Identidad y permisos
+# Acceso a contratos · Plan de validación
 
-[Inicio](../README.md) · [Red](red.md)
+[Inicio](../README.md) · [Red](red.md) · [Incidente de permisos](../seguridad/README.md)
 
-- Bosque y dominio previstos: `ad.terreta.test` (nombre reservado para pruebas).
-- Nombre NetBIOS previsto: TERRETA.
-- Controlador de dominio DC01; FS01 miembro, PC01 cliente unido al dominio.
+## Dominio
 
-## Estructura inicial
+Una vez cerrado el inventario previo, instalar AD DS y DNS en DC01 y crear el bosque `ad.terreta.test` (NetBIOS `TERRETA`). PC01 debe usar 10.10.20.10 para DNS. Desde PC01 comprobar:
 
-| OU | Objeto de ejemplo | Finalidad |
-| --- | --- | --- |
-| Recepcion | ana | Usuario de recepción y objetivo de GPO de prueba |
-| Grupos | GG_Recepcion, DL_Contratos_Lectura | Grupos de seguridad |
-| Administracion | leo (referencia inicial sin acceso) | Pruebas posteriores de permisos |
-| Cajas | usuarios ficticios | Puestos de venta |
-| Logistica | usuarios ficticios | Almacén |
-| Equipos | PC01 | Equipos cliente |
-| TI | cuenta técnica separada | Administración autorizada |
+```powershell
+Resolve-DnsName -Type SRV _ldap._tcp.dc._msdcs.ad.terreta.test
+nltest /dsgetdc:ad.terreta.test
+```
 
-La práctica inicial P12 solo crea Recepcion, Grupos y ana/leo; las demás OU se añaden al ampliar el escenario. No usar datos de empleados reales. Patrón de permisos: cuentas → grupos globales → grupos locales de dominio → recursos. La pertenencia de ana a GG_Recepcion, anidado en DL_Contratos_Lectura, se valida antes de otorgar lectura.
+Guardar el destino SRV y el controlador localizado. Unir PC01 al dominio, reiniciar y validar con `Test-ComputerSecureChannel` y `whoami` en la sesión de dominio.
 
-FS01 aloja la carpeta de ensayos ContratosLab. No asignar a leo acceso implícito por su departamento; comprobar permisos efectivos, herencia y permisos SMB. Solo después de validar se amplía con grupos de edición. GPO_Lab_Recepcion se vincula únicamente a la OU de prueba y se verifica desde PC01.
+## Una política y dos perfiles
 
-No publicar contraseñas, claves DSRM, SID reales de otros entornos, tokens ni capturas con datos personales.
+1. Crear las OU Recepcion, Administracion y Grupos. Crear ana en Recepcion y leo en Administracion. Ambos son usuarios estándar.
+2. En Grupos, incluir ana en el grupo global de seguridad GG_Recepcion y anidar este en el grupo local de dominio DL_Contratos_Lectura. Leo queda fuera.
+3. En PC01 crear una carpeta vacía dedicada `C:\Terreta\ContratosLab` y un contrato ficticio. Revisar la herencia solo en esa carpeta. Conservar control total para SYSTEM y administradores, conceder lectura y ejecución al grupo local de dominio y retirar concesiones amplias que permitan acceso indirecto. Guardar la ACL con `icacls C:\Terreta\ContratosLab`. No usar una denegación explícita para Leo.
+4. Vincular GPO_Lab_Recepcion solo a la OU Recepcion. En Configuración de usuario → Preferencias → Configuración de Windows → Accesos directos, crear «Contratos» en el escritorio apuntando a la carpeta. Activar la retirada cuando la directiva deje de aplicarse.
+
+| Sesión nueva en PC01 | Lectura | Crear archivo | Acceso directo y gpresult /scope user /r |
+| --- | --- | --- | --- |
+| TERRETA\\ana | Permitida | Denegado | Presente, GPO aplicada |
+| TERRETA\\leo | Denegada | Denegado | Ausente, GPO fuera de ámbito |
+
+Probar siempre la ruta directa. El acceso directo facilita la navegación, la ACL decide el acceso. Registrar identidad y resultado por cuenta antes y después del ejercicio. Si hay desviaciones, revisar `whoami /groups` tras un nuevo inicio de sesión. Para revertir, desvincular la GPO y retirar únicamente los objetos de laboratorio creados para la prueba.

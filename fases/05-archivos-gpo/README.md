@@ -2,9 +2,7 @@
 
 [Inicio](../../README.md) · [Mapa de prácticas](../../practicas.md) · [Plantilla](../../plantillas/evidencia.md)
 
-**Objetivo:** Crear FS01 como miembro del dominio, comprobar NTFS/SMB, unir PC01 y aplicar políticas a una OU de prueba.
-
-**Entorno y dependencias:** DC01 operativo, FS01 independiente y PC01 con Windows Pro/Enterprise; no alojar archivos corporativos en DC01.
+**Objetivo de la v1** · [Pruebas de acceso en PC01](../../docs/identidad.md) con una GPO y permisos NTFS. FS01 y SMB quedan para una ampliación.
 
 ## Plan de ejecución y registros técnicos
 

@@ -1,6 +1,6 @@
 # Mapa de prácticas
 
-El procedimiento está en Sysadmin Security Lab. Aquí se documenta el resultado, no se duplica la teoría. Los códigos permanecen estables y se usa la [plantilla de evidencia](plantillas/evidencia.md).
+Este catálogo complementario conserva la numeración de los ejercicios. Cada [evidencia](plantillas/registro-v1.md) debe explicar por sí misma el objetivo, el procedimiento y la comprobación. El [alcance de la v1](docs/requisitos.md) determina qué se exige para cerrar el piloto.
 
 | Código | Ejercicio | Fase del proyecto | Registro esperado |
 | --- | --- | --- | --- |
@@ -33,7 +33,7 @@ El procedimiento está en Sysadmin Security Lab. Aquí se documenta el resultado
 | P27 | [Incidencia de impresión](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p27.md) | [Operación y soporte](fases/07-operaciones/README.md) | fases/07-operaciones/evidencias/P27.md |
 | P28 | [Guardia de soporte](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p28.md) | [Operación y soporte](fases/07-operaciones/README.md) | fases/07-operaciones/evidencias/P28.md |
 | P29 | [Revisión de accesos](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p29.md) | [Seguridad y SOC](fases/10-seguridad/README.md) | fases/10-seguridad/evidencias/P29.md |
-| P30 | [Triaje con Anthwatch](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p30.md) | [Seguridad y SOC](fases/10-seguridad/README.md) | fases/10-seguridad/evidencias/P30.md |
+| P30 | [Investigación en MON01](seguridad/README.md) | [Seguridad y SOC](fases/10-seguridad/README.md) | fases/10-seguridad/evidencias/P30.md |
 | P31 | [VLAN, troncal y routing en Packet Tracer](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p31.md) | [Redes empresariales y monitorización](fases/08-redes-empresariales/README.md) | fases/08-redes-empresariales/evidencias/P31.md |
 | P32 | [Diagnóstico de VPN entre redes](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p32.md) | [Redes empresariales y monitorización](fases/08-redes-empresariales/README.md) | fases/08-redes-empresariales/evidencias/P32.md |
 | P33 | [Monitorización de disponibilidad y errores](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p33.md) | [Redes empresariales y monitorización](fases/08-redes-empresariales/README.md) | fases/08-redes-empresariales/evidencias/P33.md |

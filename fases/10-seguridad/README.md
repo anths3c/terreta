@@ -2,9 +2,7 @@
 
 [Inicio](../../README.md) · [Mapa de prácticas](../../practicas.md) · [Plantilla](../../plantillas/evidencia.md)
 
-**Objetivo:** Auditar accesos y correlacionar eventos. Integrar agentes Windows con Wazuh cuando esté preparado y la red de laboratorio lo permita.
-
-**Entorno y dependencias:** Terreta y Anthwatch separados hasta tener rutas y reglas justificadas; no publicar credenciales ni exponer el dashboard.
+**Objetivo de la v1** · [MON01 exclusivo de Terreta](../../seguridad/README.md), regla 110901, investigación y personalización del panel e informes.
 
 ## Plan de ejecución y registros técnicos
 
@@ -13,6 +11,6 @@
 
 ## Entregables
 
-Matriz de acceso, triaje sintético, después evidencias reales de agentes/eventos y conclusión.
+Matriz de acceso, alerta, informe del incidente con validación posterior, panel y PDF.
 
 **Estado:** pendiente de implantación. Los procedimientos enlazados sirven como guías técnicas; cada verificación de aceptación se documentará con su resultado observado. [Requisitos del encargo](../../docs/requisitos.md).

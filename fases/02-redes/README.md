@@ -2,9 +2,7 @@
 
 [Inicio](../../README.md) · [Mapa de prácticas](../../practicas.md) · [Plantilla](../../plantillas/evidencia.md)
 
-**Objetivo:** Diseñar direccionamiento, identificar dispositivos, comprobar la conectividad y separar fallos DNS, IP y transporte.
-
-**Entorno y dependencias:** Papel y PC01; la red de arranque se construirá en la fase 03.
+**Objetivo de la v1** · [Cuatro redes internas](../../docs/red.md) con enrutamiento y pruebas de aislamiento. La simulación se realiza aparte.
 
 ## Plan de ejecución y registros técnicos
 

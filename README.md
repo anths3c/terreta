@@ -1,57 +1,33 @@
-<p align="center">
-  <img src="assets/terreta.png" alt="Terreta · marca ficticia" width="480">
-</p>
+# Terreta · Infraestructura de una tienda piloto
 
-<h1 align="center">Terreta</h1>
-<p align="center">Implantación de infraestructura IT para un supermercado valenciano</p>
+**DC01 arranca con Windows Server 2025 Standard Evaluation.** Tras cambiar el nombre y reiniciar, comprobé los 4 GiB de RAM y el servicio de VirtualBox. El equipo sigue en `WORKGROUP`. La promoción a controlador de dominio está pendiente.
 
-## El encargo
+![Comprobación de DC01 en PowerShell, servidor independiente y VBoxService activo](fases/03-windows-server/evidencias/03-dc01-configuracion-inicial.webp)
 
-Terreta es una empresa ficticia de distribución alimentaria que necesita centralizar la administración de sus sistemas informáticos y preparar la infraestructura de sus establecimientos para crecer. La dirección solicita al departamento de IT una solución que permita gestionar los puestos de trabajo, las identidades de sus empleados y el acceso a los recursos internos con seguridad.
+[Instalación y pruebas](fases/03-windows-server/evidencias/P09.md) · [Incidencia de virtualización resuelta](incidencias/README.md) · [Estado de la v1](progreso.md)
 
-El proyecto consiste en diseñar, desplegar y validar una infraestructura basada en Windows Server, redes empresariales y monitorización de seguridad. La implementación se realiza en máquinas virtuales aisladas y cada decisión técnica quedará documentada.
+## Qué debe demostrar la v1
 
-**Responsable técnico:** [Anthony Zamora · anths3c](https://github.com/anths3c)
+En Terreta, un supermercado valenciano ficticio, Ana necesita consultar contratos desde recepción. Leo, de otro departamento, debe quedar fuera. El piloto termina cuando ambos resultados se pueden reproducir y el equipo de IT ha investigado una desviación de permisos con su propio Wazuh.
 
-**Situación actual:** [DC01 instalado y verificado](fases/03-windows-server/evidencias/P09.md) con Windows Server 2025 Standard Evaluation. El servidor sigue en WORKGROUP. Quedan pendientes el aislamiento de red y la promoción a controlador de dominio.
-
-[Consultar el encargo](docs/encargo.md) · [Arquitectura de la solución](docs/arquitectura.md) · [Requisitos y aceptación](docs/requisitos.md) · [Estado del proyecto](progreso.md)
-
-## Solución propuesta
-
-| Servicio | Tecnología | Finalidad |
+| Entrega | Estado | Prueba decisiva |
 | --- | --- | --- |
-| Identidad centralizada | Windows Server 2025 · AD DS | Cuentas, equipos, departamentos y grupos |
-| Servicios de red | DNS · DHCP | Resolución interna y configuración de puestos |
-| Ficheros corporativos | SMB · NTFS | Recursos compartidos y permisos por función |
-| Administración de equipos | Windows 11 · GPO · PowerShell | Incorporación, configuración y soporte de puestos |
-| Comunicaciones | VLAN · routing · firewall · VPN | Segmentación y acceso entre establecimientos |
-| Seguridad y disponibilidad | Wazuh · monitorización · copias | Eventos, estado de servicios y recuperación |
+| [DC01 y red](scripts/README.md) | En curso | Instantánea, aislamiento, IP fija e inventario previo a AD DS |
+| [Dominio y DNS](docs/identidad.md) | Pendiente | PC01 encuentra DC01 por DNS e inicia sesión en el dominio |
+| [Permisos y GPO](docs/identidad.md) | Pendiente | Ana lee sin modificar, Leo recibe acceso denegado y la GPO se aplica solo a recepción |
+| [Segmentación](docs/red.md) | Diseño | Cuatro redes internas y una simulación 802.1Q independiente |
+| [MON01](seguridad/README.md) | Configuración preparada | Alerta propia, investigación cerrada y panel e informe con la marca de Terreta |
 
-## Entregables del proyecto
+## Hoja de ruta
 
-| Entregable | Contenido | Estado |
-| --- | --- | --- |
-| [Diseño](docs/encargo.md) | Alcance, requisitos de negocio y arquitectura técnica | Documentado |
-| [01 · Puestos](fases/01-puestos/README.md) | Inventario, hardware y diagnóstico | Pendiente |
-| [02 · Conectividad](fases/02-redes/README.md) | Direccionamiento y conectividad inicial | Pendiente |
-| [03 · Servidores](fases/03-windows-server/README.md) | [Instalación de DC01](fases/03-windows-server/evidencias/P09.md) | En curso |
-| [04 · Identidad y red](fases/04-active-directory/README.md) | AD DS, DNS y DHCP | Pendiente |
-| [05 · Gestión de recursos](fases/05-archivos-gpo/README.md) | Servidor de archivos, permisos y directivas | Pendiente |
-| [06 · Identidad cloud](fases/06-entra/README.md) | Diseño de altas y bajas en Microsoft 365 / Entra ID | Pendiente |
-| [07 · Soporte y operación](fases/07-operaciones/README.md) | Inventario, automatización, restauración y tickets | Pendiente |
-| [08 · Infraestructura de comunicaciones](fases/08-redes-empresariales/README.md) | VLAN, routing, VPN y monitorización | Pendiente |
-| [09 · Sistemas Linux](fases/09-linux/README.md) | Administración y servicios de Ubuntu | Pendiente |
-| [10 · Seguridad](fases/10-seguridad/README.md) | Bastionado, detección y análisis con Wazuh | Pendiente |
+1. [Completar DC01](scripts/README.md) y comprobar el enrutamiento entre usuarios y servidores.
+2. Desplegar el dominio, incorporar PC01 y recoger las pruebas de acceso.
+3. Integrar MON01, ejecutar el incidente controlado y comprobar la recuperación de los permisos originales.
 
-Los resultados se registran en cada fase mediante comandos, configuraciones sin secretos, pruebas y capturas propias. Los procedimientos didácticos que fundamentan la implantación se mantienen en el [mapa técnico de prácticas](practicas.md) y en [Sysadmin Security Lab](https://github.com/anths3c/sysadmin-security-lab). La integración de seguridad tomará como referencia [Anthwatch SOC Lab](https://github.com/anths3c/anthwatch-soc-lab).
+**Ampliaciones** · FS01, DC02, DHCP, cajas, logística, segunda sede, VPN, Entra ID y etiquetado 802.1Q en VirtualBox quedan fuera del cierre inicial.
 
-## Documentación operativa
+[Encargo](docs/encargo.md) · [Arquitectura](docs/arquitectura.md) · [Criterios de aceptación](docs/requisitos.md) · [Cambios](cambios.md) · [Prácticas complementarias](practicas.md)
 
-- [Plan de direccionamiento](docs/red.md) y [modelo de identidad y accesos](docs/identidad.md).
-- [Registro de cambios](cambios.md), [incidencias](incidencias/README.md) y [plantillas de evidencias](plantillas/).
-- [Automatización](scripts/README.md).
+<img src="assets/terreta.png" width="210" alt="Terreta">
 
----
-
-**Naturaleza del proyecto:** caso de estudio personal y ficticio, sin relación, afiliación ni representación de una empresa o marca real del mismo nombre. La identidad visual ha sido diseñada para el escenario. No se utilizan sistemas de terceros, datos de clientes o credenciales reales. Las pruebas pendientes o simuladas se identifican como tales.
+Proyecto personal de [Anthony Zamora](https://github.com/anths3c). Escenario ficticio sin afiliación con marcas reales. Solo se usan datos de laboratorio.

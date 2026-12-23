@@ -18,7 +18,7 @@ Terreta es una cadena valenciana ficticia de supermercados de proximidad. La tie
 
 ## Solicitud de dirección
 
-El departamento de IT debe definir e implantar una solución centralizada, con Windows Server como núcleo de identidad y servicios de red. La primera entrega debe permitir administrar usuarios, unir puestos al dominio y controlar el acceso a archivos corporativos. Posteriormente se ampliará a segmentación, conectividad entre sedes y monitorización.
+El departamento de IT debe definir e implantar una solución centralizada, con Windows Server como núcleo de identidad y servicios de red. La primera entrega debe permitir administrar usuarios, unir puestos al dominio y controlar el acceso a archivos corporativos. La primera entrega incluye segmentación, detección e investigación. La conexión entre sedes se estudiará después.
 
 ## Departamentos y necesidades
 
@@ -33,8 +33,8 @@ El departamento de IT debe definir e implantar una solución centralizada, con W
 
 ## Alcance
 
-- **Incluido:** servidores virtuales, Active Directory, DNS, DHCP aislado, permisos, SMB, GPO, segmentación virtual, pruebas de recuperación, soporte y telemetría.
-- **Ampliación:** Entra ID / Microsoft 365 en diseño o tenant propio autorizado, VPN entre sedes simuladas, monitorización de red y Wazuh.
+- **v1** · DC01, PC01, una GPO, carpeta NTFS, cuatro segmentos y MON01 con Wazuh propio, identidad visual, regla e incidente documentado.
+- **Ampliaciones** · FS01 y SMB, DC02, DHCP, conectividad entre sedes, Entra ID, TPV y etiquetas VLAN en VirtualBox.
 - **Excluido:** red de producción, TPV bancarios reales, pagos, clientes reales, contratación de licencias o servicios, migración de datos reales.
 
 ## Condiciones de ejecución

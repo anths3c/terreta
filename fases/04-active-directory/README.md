@@ -2,9 +2,7 @@
 
 [Inicio](../../README.md) · [Mapa de prácticas](../../practicas.md) · [Plantilla](../../plantillas/evidencia.md)
 
-**Objetivo:** Promover DC01, crear el bosque ad.terreta.test, diseñar cuentas, grupos, OU y comprobar DNS. Planificar DHCP y activarlo solo cuando esté aislado.
-
-**Entorno y dependencias:** DC01 preparado; conservar IP estática. Configurar DNS interno, no DNS público en clientes del dominio.
+**Objetivo de la v1** · [Dominio y DNS](../../docs/identidad.md) con direcciones estáticas. P14 (DHCP) queda como ampliación.
 
 ## Plan de ejecución y registros técnicos
 

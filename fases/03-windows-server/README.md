@@ -2,9 +2,7 @@
 
 [Inicio](../../README.md) · [Mapa de prácticas](../../practicas.md) · [Plantilla](../../plantillas/evidencia.md)
 
-**Objetivo:** Preparar DC01 con Windows Server 2025, nombre, IP y roles comprobados. Reservar FS01 como servidor miembro independiente.
-
-**Entorno y dependencias:** Red interna TERRETA-LAB prevista, DC01 todavía sin dominio. ISO de evaluación oficial, licencia aplicable y disco virtual vacío.
+**Objetivo de la v1** · [Completar DC01](../../scripts/README.md) y guardar roles antes de promover. FS01 queda para una ampliación.
 
 ## Plan de ejecución y registros técnicos
 

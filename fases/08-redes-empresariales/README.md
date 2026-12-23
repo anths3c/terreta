@@ -2,9 +2,7 @@
 
 [Inicio](../../README.md) · [Mapa de prácticas](../../practicas.md) · [Plantilla](../../plantillas/evidencia.md)
 
-**Objetivo:** Diseñar dos sedes y validar VLAN/troncales/routing antes de pasar a la red virtual; diagnosticar VPN, pérdida y cableado.
-
-**Entorno y dependencias:** Packet Tracer separado de las VM, red virtual interna; Zabbix, SNMP o VPN reales de laboratorio son opcionales.
+**Objetivo de la v1** · [Simular VLAN y troncal](../../red/packet-tracer/README.md) en Packet Tracer. Las etiquetas en VirtualBox y la segunda sede quedan fuera de v1.
 
 ## Plan de ejecución y registros técnicos
 

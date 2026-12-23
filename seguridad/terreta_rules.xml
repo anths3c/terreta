@@ -1,0 +1,9 @@
+<group name="terreta,">
+  <rule id="110901" level="8">
+    <decoded_as>json</decoded_as>
+    <field name="terreta_event" type="pcre2">^unexpected_member$</field>
+    <field name="group_name" type="pcre2">^GG_Recepcion$</field>
+    <description>Terreta: miembro fuera de la lista autorizada en GG_Recepcion: $(account)</description>
+    <group>access_review,</group>
+  </rule>
+</group>

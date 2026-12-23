@@ -1,24 +1,22 @@
-# Requisitos y criterios de aceptación
+# Aceptación de la v1
 
-[Encargo](encargo.md) · [Arquitectura](arquitectura.md) · [Estado](../progreso.md)
+[Estado](../progreso.md) · [Encargo](encargo.md)
 
-Los criterios son objetivos de implantación, no resultados obtenidos. Las evidencias se enlazarán cuando se ejecuten las pruebas.
+Para cerrar la v1 se requiere evidencia de **todas** las filas. Los códigos originales se mantienen para conservar la trazabilidad.
 
-| ID | Requisito | Verificación de aceptación | Estado |
-| --- | --- | --- | --- |
-| R01 | Inventario de puestos | Ficha PC01, versiones, recursos, prueba de diagnóstico | Pendiente |
-| R02 | Servidor Windows aislado | DC01 inicia, hostname e IP correctos; roles inventariados | [En curso](../fases/03-windows-server/evidencias/P09.md) |
-| R03 | Identidad central | Dominio ad.terreta.test y descubrimiento de DC01 por DNS SRV | Pendiente |
-| R04 | Incorporación de equipos | PC01 unido al dominio e inicio de sesión con cuenta de prueba | Pendiente |
-| R05 | Distribución IP | Concesión DHCP de prueba, DNS correcto y exclusiones justificadas | Pendiente |
-| R06 | Accesos a archivos | Ana puede leer; escritura no autorizada y cuenta sin grupo se verifican | Pendiente |
-| R07 | Directivas de grupo | Aplicación de GPO de recepción comprobada con gpresult y prueba funcional | Pendiente |
-| R08 | Segmentación | VLAN y rutas verificadas en simulador; aislamiento de invitados y acceso autorizado | Pendiente |
-| R09 | Continuidad entre sedes | VPN en escenario de ensayo o diagnóstico simulado claramente identificado | Pendiente |
-| R10 | Operación | Registro de incidentes, cambio reversible, comprobación funcional y restauración | Pendiente |
-| R11 | Seguridad | Eventos de laboratorio recibidos, análisis documentado y escalado conforme a la evidencia | Pendiente |
-| R12 | Identidad cloud | Diseño de alta/baja y MFA; ejercicio real solo si existe tenant autorizado | Pendiente |
+| ID | Resultado exigido | Estado |
+| --- | --- | --- |
+| R02 | DC01 con instantánea, NAT retirado, TERRETA-LAB, 10.10.20.10/24 e inventario previo a la promoción | [Parcial](../fases/03-windows-server/evidencias/P09.md) |
+| R03 | Dominio ad.terreta.test y descubrimiento de DC01 por DNS SRV | Pendiente |
+| R04 | PC01 unido al dominio, inicio de sesión y canal seguro verificado | Pendiente |
+| R06 | Usuarios y grupos, Ana lee sin modificar y Leo queda fuera de ContratosLab en PC01 | Pendiente |
+| R07 | GPO de recepción comprobada por usuario con gpresult y acceso directo | Pendiente |
+| R08 | Cuatro redes internas con flujos permitidos y denegados, más simulación de VLAN y troncal en Packet Tracer | [Diseño](red.md) |
+| R11 | MON01 propio, dos agentes, regla probada con control negativo y un incidente investigado hasta la recuperación | [Preparación](../seguridad/README.md) |
+| R13 | Panel con marca, nombre y favicon de Terreta e informe PDF revisado | [Preparación](../seguridad/README.md) |
 
-## Requisitos transversales
+## Ampliaciones
 
-Mínimo privilegio, separación de funciones, aislamiento, inventario, evidencia sanitizada, recuperación ante cambios y documentación del estado. Cada requisito puede estar pendiente, diseñado, simulado, en curso o verificado. La verificación requiere evidencias de todos sus criterios.
+R01 inventario completo del puesto, R05 DHCP, R09 continuidad entre sedes, R10 restauración cronometrada y R12 identidad en la nube quedan fuera del cierre inicial. También FS01 con SMB, DC02 y etiquetas de VLAN dentro de VirtualBox.
+
+[Plantilla para registrar resultados](../plantillas/registro-v1.md). Cada registro identifica fecha, equipo, motivo, procedimiento, prueba y limitaciones. Los datos simulados y los resultados esperados se distinguen de las observaciones. Omitir cuentas personales, claves, tokens y direcciones del anfitrión.

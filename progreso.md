@@ -1,8 +1,27 @@
-# Progreso
+# Estado de Terreta · v1
 
-[Inicio](README.md) · [Mapa de prácticas](practicas.md)
+[Inicio](README.md) · [Criterios de aceptación](docs/requisitos.md)
 
-**23 de diciembre de 2026** · [P09 en curso](fases/03-windows-server/evidencias/P09.md). Nombre, edición y Guest Additions comprobados. Las casillas indican prácticas completas.
+## Comprobado el 23/12/2026
+
+- [x] [SVM habilitado y arranque de la VM](incidencias/README.md#inc-001).
+- [x] [Windows Server 2025, nombre DC01 y servicio de integración](fases/03-windows-server/evidencias/P09.md).
+
+## Pendiente de ejecución o evidencia
+
+- [ ] R02 · [Completar aislamiento e inventario](scripts/README.md).
+- [ ] R08 · [Comprobar segmentos](docs/red.md) y [simular 802.1Q](red/packet-tracer/README.md).
+- [ ] R03–R04 · [Dominio, DNS y PC01](docs/identidad.md).
+- [ ] R06–R07 · [Comparar permisos y GPO de Ana y Leo](docs/identidad.md).
+- [ ] R11 · [Verificar MON01 y documentar un incidente](seguridad/README.md).
+- [ ] R13 · [Validar identidad visual y PDF](seguridad/README.md).
+
+## Catálogo de aprendizaje
+
+El [mapa de prácticas](practicas.md) incluye ampliaciones. El estado del piloto se decide con los criterios anteriores.
+
+<details>
+<summary>Seguimiento de prácticas individuales</summary>
 
 ## Puestos de trabajo
 - [ ] [P01 · Inventario de un puesto](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p01.md)
@@ -57,3 +76,6 @@
 ## Seguridad y SOC
 - [ ] [P29 · Revisión de accesos](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p29.md)
 - [ ] [P30 · Triaje con Anthwatch](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p30.md)
+
+
+</details>
