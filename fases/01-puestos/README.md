@@ -6,7 +6,7 @@
 
 **Entorno y dependencias:** PC01 (Windows 11; antes de crear la VM, equipo propio como referencia sin compartir datos).
 
-## Prácticas
+## Plan de ejecución y registros técnicos
 
 - [ ] [P01 · Inventario de un puesto](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p01.md) — crear evidencias/P01.md al realizarla.
 - [ ] [P02 · Mapa de un contrato](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p02.md) — crear evidencias/P02.md al realizarla.
@@ -19,4 +19,4 @@
 
 Inventario sanitizado, mapa de dependencias, observaciones de disco, arranque, rendimiento y cronología.
 
-**Estado inicial:** pendiente. No hay resultados de ejecución todavía. Las limitaciones se anotarán como parte de cada evidencia.
+**Estado:** pendiente de implantación. Los procedimientos enlazados sirven como guías técnicas; cada verificación de aceptación se documentará con su resultado observado. [Requisitos del encargo](../../docs/requisitos.md).

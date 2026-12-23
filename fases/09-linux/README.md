@@ -6,7 +6,7 @@
 
 **Entorno y dependencias:** VM Ubuntu aislada; usar una VM ligera o Anthwatch como entorno de prueba sin mezclar direcciones.
 
-## Prácticas
+## Plan de ejecución y registros técnicos
 
 - [ ] [P25 · Estado de Ubuntu](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p25.md) — crear evidencias/P25.md al realizarla.
 - [ ] [P26 · Servicio y registros de SSH](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p26.md) — crear evidencias/P26.md al realizarla.
@@ -15,4 +15,4 @@
 
 Inventario de Linux, estado de servicio y logs sanitizados.
 
-**Estado inicial:** pendiente. No hay resultados de ejecución todavía. Las limitaciones se anotarán como parte de cada evidencia.
+**Estado:** pendiente de implantación. Los procedimientos enlazados sirven como guías técnicas; cada verificación de aceptación se documentará con su resultado observado. [Requisitos del encargo](../../docs/requisitos.md).

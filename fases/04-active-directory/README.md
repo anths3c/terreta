@@ -6,7 +6,7 @@
 
 **Entorno y dependencias:** DC01 preparado; conservar IP estática. Configurar DNS interno, no DNS público en clientes del dominio.
 
-## Prácticas
+## Plan de ejecución y registros técnicos
 
 - [ ] [P11 · Primer dominio de Terreta](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p11.md) — crear evidencias/P11.md al realizarla.
 - [ ] [P12 · Usuarios, OU y grupos](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p12.md) — crear evidencias/P12.md al realizarla.
@@ -17,4 +17,4 @@
 
 Inventario de identidad, consulta SRV/A, ámbito DHCP y prueba de una concesión solo si se despliega.
 
-**Estado inicial:** pendiente. No hay resultados de ejecución todavía. Las limitaciones se anotarán como parte de cada evidencia.
+**Estado:** pendiente de implantación. Los procedimientos enlazados sirven como guías técnicas; cada verificación de aceptación se documentará con su resultado observado. [Requisitos del encargo](../../docs/requisitos.md).

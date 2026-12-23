@@ -6,7 +6,7 @@
 
 **Entorno y dependencias:** Red interna TERRETA-LAB; DC01 todavía sin dominio. ISO de evaluación oficial, licencia aplicable y disco virtual vacío.
 
-## Prácticas
+## Plan de ejecución y registros técnicos
 
 - [ ] [P09 · Servidor aislado](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p09.md) — crear evidencias/P09.md al realizarla.
 - [ ] [P10 · Inventario de servicios](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p10.md) — crear evidencias/P10.md al realizarla.
@@ -15,4 +15,4 @@
 
 Ficha de VM, versión, hostname, dirección, comprobaciones y punto de partida.
 
-**Estado inicial:** pendiente. No hay resultados de ejecución todavía. Las limitaciones se anotarán como parte de cada evidencia.
+**Estado:** pendiente de implantación. Los procedimientos enlazados sirven como guías técnicas; cada verificación de aceptación se documentará con su resultado observado. [Requisitos del encargo](../../docs/requisitos.md).

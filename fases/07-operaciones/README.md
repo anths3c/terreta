@@ -6,7 +6,7 @@
 
 **Entorno y dependencias:** PowerShell local, ficheros ficticios y simulaciones; los scripts se prueban primero en equipos desechables.
 
-## Prácticas
+## Plan de ejecución y registros técnicos
 
 - [ ] [P19 · Consulta de procesos](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p19.md) — crear evidencias/P19.md al realizarla.
 - [ ] [P20 · Informe sin cambios](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p20.md) — crear evidencias/P20.md al realizarla.
@@ -19,4 +19,4 @@
 
 Inventario, informes, cálculo de memoria, resultado de restauración y tickets de soporte.
 
-**Estado inicial:** pendiente. No hay resultados de ejecución todavía. Las limitaciones se anotarán como parte de cada evidencia.
+**Estado:** pendiente de implantación. Los procedimientos enlazados sirven como guías técnicas; cada verificación de aceptación se documentará con su resultado observado. [Requisitos del encargo](../../docs/requisitos.md).

@@ -6,7 +6,7 @@
 
 **Entorno y dependencias:** Terreta y Anthwatch separados hasta tener rutas y reglas justificadas; no publicar credenciales ni exponer el dashboard.
 
-## Prácticas
+## Plan de ejecución y registros técnicos
 
 - [ ] [P29 · Revisión de accesos](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p29.md) — crear evidencias/P29.md al realizarla.
 - [ ] [P30 · Triaje con Anthwatch](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p30.md) — crear evidencias/P30.md al realizarla.
@@ -15,4 +15,4 @@
 
 Matriz de acceso, triaje sintético, después evidencias reales de agentes/eventos y conclusión.
 
-**Estado inicial:** pendiente. No hay resultados de ejecución todavía. Las limitaciones se anotarán como parte de cada evidencia.
+**Estado:** pendiente de implantación. Los procedimientos enlazados sirven como guías técnicas; cada verificación de aceptación se documentará con su resultado observado. [Requisitos del encargo](../../docs/requisitos.md).

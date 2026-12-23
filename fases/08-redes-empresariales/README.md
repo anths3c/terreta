@@ -6,7 +6,7 @@
 
 **Entorno y dependencias:** Packet Tracer separado de las VM, red virtual interna; Zabbix, SNMP o VPN reales de laboratorio son opcionales.
 
-## Prácticas
+## Plan de ejecución y registros técnicos
 
 - [ ] [P21 · Diseño de dos sedes](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p21.md) — crear evidencias/P21.md al realizarla.
 - [ ] [P22 · Seguimiento de un puesto](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p22.md) — crear evidencias/P22.md al realizarla.
@@ -19,4 +19,4 @@
 
 Topología .pkt si se realiza, tabla de VLAN y rutas, evidencias de diagnóstico, mediciones y recuperación.
 
-**Estado inicial:** pendiente. No hay resultados de ejecución todavía. Las limitaciones se anotarán como parte de cada evidencia.
+**Estado:** pendiente de implantación. Los procedimientos enlazados sirven como guías técnicas; cada verificación de aceptación se documentará con su resultado observado. [Requisitos del encargo](../../docs/requisitos.md).

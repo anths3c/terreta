@@ -6,7 +6,7 @@
 
 **Entorno y dependencias:** DC01 operativo, FS01 independiente y PC01 con Windows Pro/Enterprise; no alojar archivos corporativos en DC01.
 
-## Prácticas
+## Plan de ejecución y registros técnicos
 
 - [ ] [P15 · Permisos efectivos](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p15.md) — crear evidencias/P15.md al realizarla.
 - [ ] [P16 · Primera GPO de usuario](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p16.md) — crear evidencias/P16.md al realizarla.
@@ -15,4 +15,4 @@
 
 Matriz de acceso ana/leo, recurso compartido si se implementa, inicio de sesión, gpresult y rollback.
 
-**Estado inicial:** pendiente. No hay resultados de ejecución todavía. Las limitaciones se anotarán como parte de cada evidencia.
+**Estado:** pendiente de implantación. Los procedimientos enlazados sirven como guías técnicas; cada verificación de aceptación se documentará con su resultado observado. [Requisitos del encargo](../../docs/requisitos.md).
