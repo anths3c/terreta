@@ -1,0 +1,20 @@
+# Secretos y almacenamiento de máquinas
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+*.kdbx
+*.vdi
+*.vmdk
+*.vhd
+*.vhdx
+*.ova
+*.iso
+*.pcap
+*.pcapng
+*.evtx
+# Exportaciones y registros no revisados
+local/
+raw/
+*.log
