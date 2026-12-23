@@ -7,7 +7,7 @@ Los criterios son objetivos de implantación, no resultados obtenidos. Las evide
 | ID | Requisito | Verificación de aceptación | Estado |
 | --- | --- | --- | --- |
 | R01 | Inventario de puestos | Ficha PC01, versiones, recursos, prueba de diagnóstico | Pendiente |
-| R02 | Servidor Windows aislado | DC01 inicia, hostname e IP correctos; roles inventariados | Pendiente |
+| R02 | Servidor Windows aislado | DC01 inicia, hostname e IP correctos; roles inventariados | [En curso](../fases/03-windows-server/evidencias/P09.md) |
 | R03 | Identidad central | Dominio ad.terreta.test y descubrimiento de DC01 por DNS SRV | Pendiente |
 | R04 | Incorporación de equipos | PC01 unido al dominio e inicio de sesión con cuenta de prueba | Pendiente |
 | R05 | Distribución IP | Concesión DHCP de prueba, DNS correcto y exclusiones justificadas | Pendiente |
@@ -21,4 +21,4 @@ Los criterios son objetivos de implantación, no resultados obtenidos. Las evide
 
 ## Requisitos transversales
 
-Mínimo privilegio, separación de funciones, aislamiento, inventario, evidencia sanitizada, recuperación ante cambios y documentación del estado. Cada requisito puede estar pendiente, diseñado, simulado o verificado; solo el último implica ejecución y evidencia real del laboratorio.
+Mínimo privilegio, separación de funciones, aislamiento, inventario, evidencia sanitizada, recuperación ante cambios y documentación del estado. Cada requisito puede estar pendiente, diseñado, simulado, en curso o verificado. La verificación requiere evidencias de todos sus criterios.

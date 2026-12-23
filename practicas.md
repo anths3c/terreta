@@ -12,7 +12,7 @@ El procedimiento está en Sysadmin Security Lab. Aquí se documenta el resultado
 | P06 | [Diagnóstico por capas](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p06.md) | [Redes y conectividad](fases/02-redes/README.md) | fases/02-redes/evidencias/P06.md |
 | P07 | [Perfil de rendimiento](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p07.md) | [Puestos de trabajo](fases/01-puestos/README.md) | fases/01-puestos/evidencias/P07.md |
 | P08 | [Cronología de Windows](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p08.md) | [Puestos de trabajo](fases/01-puestos/README.md) | fases/01-puestos/evidencias/P08.md |
-| P09 | [Servidor aislado](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p09.md) | [Windows Server](fases/03-windows-server/README.md) | fases/03-windows-server/evidencias/P09.md |
+| P09 | [Servidor aislado](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p09.md) | [Windows Server](fases/03-windows-server/README.md) | [En curso](fases/03-windows-server/evidencias/P09.md) |
 | P10 | [Inventario de servicios](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p10.md) | [Windows Server](fases/03-windows-server/README.md) | fases/03-windows-server/evidencias/P10.md |
 | P11 | [Primer dominio de Terreta](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p11.md) | [Active Directory, DNS y DHCP](fases/04-active-directory/README.md) | fases/04-active-directory/evidencias/P11.md |
 | P12 | [Usuarios, OU y grupos](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p12.md) | [Active Directory, DNS y DHCP](fases/04-active-directory/README.md) | fases/04-active-directory/evidencias/P12.md |

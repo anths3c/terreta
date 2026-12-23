@@ -23,8 +23,8 @@ flowchart TD
 
 | VM | Sistema | RAM inicial | Función |
 | --- | --- | ---: | --- |
-| DC01 | Windows Server 2019 (evaluación legítima) | 4 GB | AD DS, DNS, DHCP aislado |
-| FS01 | Windows Server 2019 | 4 GB | Archivos SMB, NTFS |
+| DC01 | Windows Server 2025 Standard Evaluation | 4 GB | AD DS, DNS, DHCP aislado |
+| FS01 | Windows Server 2025 | 4 GB | Archivos SMB, NTFS |
 | PC01 | Windows 11 Pro/Enterprise | 4 GB | Puesto de recepción |
 | FW01 | Firewall/router virtual opcional | 2 GB | Segmentación y reglas |
 | MON01 | Ubuntu Server + Wazuh, opcional | 8 GB | Monitorización de seguridad |
@@ -32,9 +32,13 @@ flowchart TD
 
 Asignación de las cinco primeras: 22 GB; con LNX01: 24 GB. Reservar memoria para anfitrión, hipervisor y caché; las cifras son orientativas. Comprobar espacio en disco, CPU, compatibilidad del hipervisor y requisitos de las versiones antes de instalar. No iniciar todo si el rendimiento no lo permite. Si se reutiliza el Wazuh de Anthwatch, MON01 no es obligatorio.
 
+## Estado del despliegue
+
+El 23 de diciembre de 2026 instalé [DC01](../fases/03-windows-server/evidencias/P09.md) en VirtualBox. Elegí Windows Server 2025 para la nueva instalación en lugar de la versión 2019 prevista al diseñar el laboratorio. FS01 sigue en planificación. El diagrama representa la segmentación futura.
+
 ## Despliegue incremental
 
-1. Crear las VM de laboratorio en una red interna aislada, no en modo puente.
+1. Tras la preparación inicial, conectar las VM a la red interna TERRETA-LAB y retirar NAT antes de desplegar servicios. Evitar el modo puente.
 2. Configurar DC01; después dominio, DNS y cliente PC01. Crear FS01 como miembro separado.
 3. Diseñar y comprobar la segmentación en Packet Tracer antes de trasladarla a redes internas del hipervisor.
 4. Si necesitas instalar actualizaciones, planificar salida NAT limitada y temporal, sin exponer servicios ni DHCP a la LAN física. No conectar simultáneamente redes solapadas.

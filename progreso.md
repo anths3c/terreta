@@ -2,7 +2,7 @@
 
 [Inicio](README.md) · [Mapa de prácticas](practicas.md)
 
-Estado inicial: pendiente. Marcar solo después de comprobar el resultado y enlazar su evidencia; clasificar diseño, simulación o ejecución.
+**23 de diciembre de 2026** · [P09 en curso](fases/03-windows-server/evidencias/P09.md). Nombre, edición y Guest Additions comprobados. Las casillas indican prácticas completas.
 
 ## Puestos de trabajo
 - [ ] [P01 · Inventario de un puesto](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p01.md)
@@ -17,7 +17,7 @@ Estado inicial: pendiente. Marcar solo después de comprobar el resultado y enla
 - [ ] [P06 · Diagnóstico por capas](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p06.md)
 
 ## Windows Server
-- [ ] [P09 · Servidor aislado](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p09.md)
+- [ ] [P09 · Servidor aislado](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p09.md) · [Registro parcial](fases/03-windows-server/evidencias/P09.md)
 - [ ] [P10 · Inventario de servicios](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p10.md)
 
 ## Active Directory, DNS y DHCP
