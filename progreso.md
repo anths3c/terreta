@@ -21,7 +21,7 @@
 - [x] [DC01 identificado como controlador de escritura y catálogo global](fases/04-active-directory/evidencias/P11.md).
 - [x] [Los cinco roles FSMO pertenecen a DC01](fases/04-active-directory/evidencias/P11.md).
 - [x] [Servicio DNS en ejecución y zonas de AD integradas en DC01](fases/04-active-directory/evidencias/P13.md).
-- [x] R03 · [Consultas SRV y A desde DC01](fases/04-active-directory/evidencias/P13.md).
+- [x] R03 · [Consultas SRV y A desde DC01 · LDAP anunciado en TCP 389](fases/04-active-directory/evidencias/P13.md).
 
 ## Pendiente de ejecución o evidencia
 - [ ] R08 · [Comprobar segmentos](docs/red.md) y [simular 802.1Q](red/packet-tracer/README.md).
@@ -56,7 +56,7 @@ El [mapa de prácticas](practicas.md) incluye ampliaciones. El estado del piloto
 ## Active Directory, DNS y DHCP
 - [x] [P11 · Primer dominio de Terreta](fases/04-active-directory/evidencias/P11.md)
 - [ ] [P12 · Usuarios, OU y grupos](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p12.md)
-- [ ] [P13 · Localización de dominio](fases/04-active-directory/evidencias/P13.md)
+- [x] [P13 · Localización de dominio](fases/04-active-directory/evidencias/P13.md)
 - [ ] [P14 · Ámbito DHCP de oficina](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p14.md)
 
 ## Archivos, permisos y GPO
