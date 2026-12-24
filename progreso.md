@@ -26,6 +26,8 @@
 - [x] [Alta del PTR de DC01 para 10.10.20.10](fases/04-active-directory/evidencias/P13.md#alta-del-ptr-de-dc01).
 - [x] [Resolución inversa de 10.10.20.10 verificada desde DC01](fases/04-active-directory/evidencias/P13.md#consulta-inversa-desde-dc01).
 
+- [x] [SYSVOL y NETLOGON publicados en DC01](fases/04-active-directory/evidencias/P11.md#sysvol-y-netlogon).
+
 ## Pendiente de ejecución o evidencia
 - [ ] R08 · [Comprobar segmentos](docs/red.md) y [simular 802.1Q](red/packet-tracer/README.md).
 - [ ] R04 · [Descubrimiento desde PC01 e incorporación al dominio](docs/identidad.md).

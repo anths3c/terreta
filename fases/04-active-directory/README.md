@@ -6,7 +6,7 @@
 
 ## Plan de ejecución y registros técnicos
 
-- [x] [P11 · Primer dominio de Terreta](evidencias/P11.md) · Dominio y bosque verificados. Descubrimiento DNS verificado desde DC01.
+- [x] [P11 · Primer dominio de Terreta](evidencias/P11.md) · Dominio y bosque verificados. [SYSVOL y NETLOGON publicados](evidencias/P11.md#sysvol-y-netlogon). Descubrimiento DNS verificado desde DC01.
 - [ ] P12 · Usuarios, OU y grupos — crear evidencias/P12.md al realizarla.
 - [x] [P13 · Localización de dominio](evidencias/P13.md) · LDAP anunciado en DC01 por TCP 389, registros A y PTR verificados desde el servidor.
 - [ ] P14 · Ámbito DHCP de oficina — crear evidencias/P14.md al realizarla.
