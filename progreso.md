@@ -13,9 +13,9 @@
 - [x] [IPv4 de DC01 verificada en Windows · 10.10.20.10/24 sin puerta de enlace](fases/03-windows-server/evidencias/P09.md).
 - [x] [Inventario previo a AD DS · un rol instalado](fases/03-windows-server/evidencias/P09.md).
 
-## Pendiente de ejecución o evidencia
+- [x] R02 · [Solo el adaptador 1 en TERRETA-LAB](fases/03-windows-server/evidencias/P09.md).
 
-- [ ] R02 · [Confirmar que solo está habilitado el adaptador interno de DC01](scripts/README.md).
+## Pendiente de ejecución o evidencia
 - [ ] R08 · [Comprobar segmentos](docs/red.md) y [simular 802.1Q](red/packet-tracer/README.md).
 - [ ] R03–R04 · [Dominio, DNS y PC01](docs/identidad.md).
 - [ ] R06–R07 · [Comparar permisos y GPO de Ana y Leo](docs/identidad.md).
@@ -42,7 +42,7 @@ El [mapa de prácticas](practicas.md) incluye ampliaciones. El estado del piloto
 - [ ] [P06 · Diagnóstico por capas](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p06.md)
 
 ## Windows Server
-- [ ] [P09 · Servidor aislado](fases/03-windows-server/evidencias/P09.md) · [Registro parcial](fases/03-windows-server/evidencias/P09.md)
+- [x] [P09 · Servidor aislado](fases/03-windows-server/evidencias/P09.md)
 - [ ] P10 · Inventario de servicios
 
 ## Active Directory, DNS y DHCP

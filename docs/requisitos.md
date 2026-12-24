@@ -6,7 +6,7 @@ Para cerrar la v1 se requiere evidencia de **todas** las filas. Los códigos ori
 
 | ID | Resultado exigido | Estado |
 | --- | --- | --- |
-| R02 | DC01 con instantánea, NAT retirado, TERRETA-LAB, 10.10.20.10/24 e inventario previo a la promoción | [Parcial](../fases/03-windows-server/evidencias/P09.md) |
+| R02 | DC01 con instantánea, NAT retirado, TERRETA-LAB, 10.10.20.10/24 e inventario previo a la promoción | [Verificado](../fases/03-windows-server/evidencias/P09.md) |
 | R03 | Dominio ad.terreta.test y descubrimiento de DC01 por DNS SRV | Pendiente |
 | R04 | PC01 unido al dominio, inicio de sesión y canal seguro verificado | Pendiente |
 | R06 | Usuarios y grupos, Ana lee sin modificar y Leo queda fuera de ContratosLab en PC01 | Pendiente |

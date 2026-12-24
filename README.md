@@ -12,7 +12,7 @@ En Terreta, un supermercado valenciano ficticio, Ana necesita consultar contrato
 
 | Entrega | Estado | Prueba decisiva |
 | --- | --- | --- |
-| [DC01 y red](scripts/README.md) | En curso | Instantánea, aislamiento, IP fija e inventario previo a AD DS |
+| [DC01 y red](fases/03-windows-server/evidencias/P09.md) | Verificado | Instantánea, aislamiento, IP fija e inventario previo a AD DS |
 | [Dominio y DNS](docs/identidad.md) | Pendiente | PC01 encuentra DC01 por DNS e inicia sesión en el dominio |
 | [Permisos y GPO](docs/identidad.md) | Pendiente | Ana lee sin modificar, Leo recibe acceso denegado y la GPO se aplica solo a recepción |
 | [Segmentación](docs/red.md) | Diseño | Cuatro redes internas y una simulación 802.1Q independiente |
@@ -20,7 +20,7 @@ En Terreta, un supermercado valenciano ficticio, Ana necesita consultar contrato
 
 ## Hoja de ruta
 
-1. [Completar DC01](scripts/README.md) y comprobar el enrutamiento entre usuarios y servidores.
+1. Instalar AD DS en DC01 y comprobar el enrutamiento entre usuarios y servidores.
 2. Desplegar el dominio, incorporar PC01 y recoger las pruebas de acceso.
 3. Integrar MON01, ejecutar el incidente controlado y comprobar la recuperación de los permisos originales.
 
