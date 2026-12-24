@@ -19,6 +19,6 @@
 | 2026-12-24 | DC01 · Identidad, escritura y catálogo global | [Controlador verificado, salida FSMO parcial](fases/04-active-directory/evidencias/P11.md) |
 | 2026-12-24 | DC01 · Cinco roles FSMO | [Verificación con PowerShell y Netdom](fases/04-active-directory/evidencias/P11.md) |
 | 2026-12-24 | DC01 · Servicio DNS y cinco zonas | [Dos zonas integradas en AD](fases/04-active-directory/evidencias/P13.md) · Pendiente SRV y A |
-| 2026-12-24 | DC01 · Consulta SRV de LDAP | [Destino y A adicional verificados en DC01](fases/04-active-directory/evidencias/P13.md) |
+| 2026-12-24 | DC01 · Consulta SRV de LDAP | [Destino, A adicional y consulta A independiente verificados en DC01](fases/04-active-directory/evidencias/P13.md) |
 
 Registrar cambios futuros con equipo, alcance, evidencia y procedimiento de reversión. No introducir secretos.

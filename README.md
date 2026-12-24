@@ -20,7 +20,7 @@ En Terreta, un supermercado valenciano ficticio, Ana necesita consultar contrato
 
 ## Hoja de ruta
 
-1. Comprobar el puerto anunciado para LDAP y la consulta A independiente y comprobar el enrutamiento entre usuarios y servidores.
+1. Comprobar el puerto anunciado para LDAP y el enrutamiento entre usuarios y servidores.
 2. Desplegar el dominio, incorporar PC01 y recoger las pruebas de acceso.
 3. Integrar MON01, ejecutar el incidente controlado y comprobar la recuperación de los permisos originales.
 

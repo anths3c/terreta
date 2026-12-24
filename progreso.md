@@ -21,7 +21,7 @@
 - [x] [DC01 identificado como controlador de escritura y catálogo global](fases/04-active-directory/evidencias/P11.md).
 - [x] [Los cinco roles FSMO pertenecen a DC01](fases/04-active-directory/evidencias/P11.md).
 - [x] [Servicio DNS en ejecución y zonas de AD integradas en DC01](fases/04-active-directory/evidencias/P13.md).
-- [x] R03 · [Descubrimiento SRV de DC01 desde el servidor](fases/04-active-directory/evidencias/P13.md).
+- [x] R03 · [Consultas SRV y A desde DC01](fases/04-active-directory/evidencias/P13.md).
 
 ## Pendiente de ejecución o evidencia
 - [ ] R08 · [Comprobar segmentos](docs/red.md) y [simular 802.1Q](red/packet-tracer/README.md).
