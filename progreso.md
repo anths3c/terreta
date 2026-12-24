@@ -10,6 +10,7 @@
 ## Comprobado el 24/12/2026
 
 - [x] [Activación temporal, Windows Update e instantánea base de DC01](fases/03-windows-server/evidencias/P09.md).
+- [x] [IPv4 de DC01 verificada en Windows · 10.10.20.10/24 sin puerta de enlace](fases/03-windows-server/evidencias/P09.md).
 
 ## Pendiente de ejecución o evidencia
 
