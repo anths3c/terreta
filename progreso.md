@@ -24,6 +24,7 @@
 - [x] R03 · [Consultas SRV y A desde DC01 · LDAP anunciado en TCP 389](fases/04-active-directory/evidencias/P13.md).
 - [x] [Zona inversa de servidores integrada en AD](fases/04-active-directory/evidencias/P13.md#zona-inversa-de-servidores).
 - [x] [Alta del PTR de DC01 para 10.10.20.10](fases/04-active-directory/evidencias/P13.md#alta-del-ptr-de-dc01).
+- [x] [Resolución inversa de 10.10.20.10 verificada desde DC01](fases/04-active-directory/evidencias/P13.md#consulta-inversa-desde-dc01).
 
 ## Pendiente de ejecución o evidencia
 - [ ] R08 · [Comprobar segmentos](docs/red.md) y [simular 802.1Q](red/packet-tracer/README.md).

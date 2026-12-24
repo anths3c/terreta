@@ -1,6 +1,6 @@
 # Terreta · Infraestructura de una tienda piloto
 
-**El bosque y el dominio raíz de Terreta están creados.** Las [consultas de Active Directory en DC01](fases/04-active-directory/evidencias/P11.md) confirman un único dominio, `ad.terreta.es`, con nombre corto `TERRETA`. El dominio y el bosque tienen nivel funcional 2025. [El DNS interno anuncia DC01 para LDAP por TCP 389](fases/04-active-directory/evidencias/P13.md) y devuelve 10.10.20.10 como dirección adicional.
+**El bosque y el dominio raíz de Terreta están creados.** Las [consultas de Active Directory en DC01](fases/04-active-directory/evidencias/P11.md) confirman un único dominio, `ad.terreta.es`, con nombre corto `TERRETA`. El dominio y el bosque tienen nivel funcional 2025. [El DNS interno anuncia DC01 para LDAP por TCP 389](fases/04-active-directory/evidencias/P13.md) y devuelve 10.10.20.10 como dirección adicional. [La consulta inversa de esa IP devuelve dc01.ad.terreta.es](fases/04-active-directory/evidencias/P13.md#consulta-inversa-desde-dc01) desde el propio servidor.
 
 ![Dominio y bosque verificados en PowerShell](fases/04-active-directory/evidencias/05-dc01-dominio-bosque.webp)
 
@@ -20,7 +20,7 @@ En Terreta, un supermercado valenciano ficticio, Ana necesita consultar contrato
 
 ## Hoja de ruta
 
-1. Verificar el PTR de DC01 en la [zona inversa ya creada](fases/04-active-directory/evidencias/P13.md#zona-inversa-de-servidores) y comprobar el enrutamiento entre usuarios y servidores.
+1. Comprobar los recursos compartidos SYSVOL y NETLOGON en DC01 y el enrutamiento entre usuarios y servidores.
 2. Desplegar el dominio, incorporar PC01 y recoger las pruebas de acceso.
 3. Integrar MON01, ejecutar el incidente controlado y comprobar la recuperación de los permisos originales.
 

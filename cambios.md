@@ -23,5 +23,6 @@
 | 2026-12-24 | DC01 · Cierre de P13 | [Registro SRV con destino dc01.ad.terreta.es y puerto 389](fases/04-active-directory/evidencias/P13.md) |
 | 2026-12-24 | DC01 · Alta de zona inversa para 10.10.20.0/24 | [Zona primaria integrada en AD](fases/04-active-directory/evidencias/P13.md#zona-inversa-de-servidores). Antes de revertir, revisar y exportar sus registros. |
 | 2026-12-24 | DC01 · Alta del PTR de 10.10.20.10 | [Destino dc01.ad.terreta.es.](fases/04-active-directory/evidencias/P13.md#alta-del-ptr-de-dc01) · Para revertir, retirar solo ese PTR tras comprobar el destino. |
+| 2026-12-24 | DC01 · Consulta DNS inversa | [PTR verificado desde DC01](fases/04-active-directory/evidencias/P13.md#consulta-inversa-desde-dc01) · Consulta de solo lectura. |
 
 Registrar cambios futuros con equipo, alcance, evidencia y procedimiento de reversión. No introducir secretos.
