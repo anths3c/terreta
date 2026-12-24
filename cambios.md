@@ -17,5 +17,6 @@
 | 2026-12-24 | DC01 · Pantalla de dominio tras reiniciar | [Prefijo TERRETA observado](fases/04-active-directory/evidencias/P11.md) · R03 en curso |
 | 2026-12-24 | DC01 · Dominio y bosque ad.terreta.es | [Niveles funcionales 2025 verificados](fases/04-active-directory/evidencias/P11.md) · Pendiente DNS |
 | 2026-12-24 | DC01 · Identidad, escritura y catálogo global | [Controlador verificado, salida FSMO parcial](fases/04-active-directory/evidencias/P11.md) |
+| 2026-12-24 | DC01 · Cinco roles FSMO | [Verificación con PowerShell y Netdom](fases/04-active-directory/evidencias/P11.md) |
 
 Registrar cambios futuros con equipo, alcance, evidencia y procedimiento de reversión. No introducir secretos.
