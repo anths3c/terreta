@@ -18,5 +18,6 @@
 | 2026-12-24 | DC01 · Dominio y bosque ad.terreta.es | [Niveles funcionales 2025 verificados](fases/04-active-directory/evidencias/P11.md) · Pendiente DNS |
 | 2026-12-24 | DC01 · Identidad, escritura y catálogo global | [Controlador verificado, salida FSMO parcial](fases/04-active-directory/evidencias/P11.md) |
 | 2026-12-24 | DC01 · Cinco roles FSMO | [Verificación con PowerShell y Netdom](fases/04-active-directory/evidencias/P11.md) |
+| 2026-12-24 | DC01 · Servicio DNS y cinco zonas | [Dos zonas integradas en AD](fases/04-active-directory/evidencias/P13.md) · Pendiente SRV y A |
 
 Registrar cambios futuros con equipo, alcance, evidencia y procedimiento de reversión. No introducir secretos.

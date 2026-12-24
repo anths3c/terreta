@@ -8,7 +8,7 @@
 
 - [ ] [P11 · Primer dominio de Terreta](evidencias/P11.md) · Dominio y bosque verificados. Pendiente comprobar DNS.
 - [ ] P12 · Usuarios, OU y grupos — crear evidencias/P12.md al realizarla.
-- [ ] P13 · Localización de dominio — crear evidencias/P13.md al realizarla.
+- [ ] [P13 · Localización de dominio](evidencias/P13.md) · Servicio y zonas comprobados. Faltan las consultas SRV y A.
 - [ ] P14 · Ámbito DHCP de oficina — crear evidencias/P14.md al realizarla.
 
 ## Entregables
