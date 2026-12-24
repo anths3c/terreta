@@ -25,5 +25,6 @@
 | 2026-12-24 | DC01 · Alta del PTR de 10.10.20.10 | [Destino dc01.ad.terreta.es.](fases/04-active-directory/evidencias/P13.md#alta-del-ptr-de-dc01) · Para revertir, retirar solo ese PTR tras comprobar el destino. |
 | 2026-12-24 | DC01 · Consulta DNS inversa | [PTR verificado desde DC01](fases/04-active-directory/evidencias/P13.md#consulta-inversa-desde-dc01) · Consulta de solo lectura. |
 | 2026-12-24 | DC01 · Inventario SMB | [SYSVOL y NETLOGON publicados](fases/04-active-directory/evidencias/P11.md#sysvol-y-netlogon) · Consulta de solo lectura. |
+| 2026-12-24 | DC01 · DCDiag | [Lectura de SYSVOL y NETLOGON verificada desde DC01](fases/04-active-directory/evidencias/P11.md#lectura-de-sysvol-y-netlogon) · Diagnóstico sin cambios de configuración. |
 
 Registrar cambios futuros con equipo, alcance, evidencia y procedimiento de reversión. No introducir secretos.

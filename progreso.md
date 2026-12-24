@@ -28,6 +28,8 @@
 
 - [x] [SYSVOL y NETLOGON publicados en DC01](fases/04-active-directory/evidencias/P11.md#sysvol-y-netlogon).
 
+- [x] [DC01 superó Connectivity y NetLogons](fases/04-active-directory/evidencias/P11.md#lectura-de-sysvol-y-netlogon).
+
 ## Pendiente de ejecución o evidencia
 - [ ] R08 · [Comprobar segmentos](docs/red.md) y [simular 802.1Q](red/packet-tracer/README.md).
 - [ ] R04 · [Descubrimiento desde PC01 e incorporación al dominio](docs/identidad.md).
