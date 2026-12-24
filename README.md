@@ -20,7 +20,7 @@ En Terreta, un supermercado valenciano ficticio, Ana necesita consultar contrato
 
 ## Hoja de ruta
 
-1. Configurar la resolución inversa de DC01 y comprobar el enrutamiento entre usuarios y servidores.
+1. Verificar el PTR de DC01 en la [zona inversa ya creada](fases/04-active-directory/evidencias/P13.md#zona-inversa-de-servidores) y comprobar el enrutamiento entre usuarios y servidores.
 2. Desplegar el dominio, incorporar PC01 y recoger las pruebas de acceso.
 3. Integrar MON01, ejecutar el incidente controlado y comprobar la recuperación de los permisos originales.
 
