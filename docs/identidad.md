@@ -4,11 +4,11 @@
 
 ## Dominio
 
-Una vez cerrado el inventario previo, instalar AD DS y DNS en DC01 y crear el bosque `ad.terreta.test` (NetBIOS `TERRETA`). PC01 debe usar 10.10.20.10 para DNS. Desde PC01 comprobar:
+Una vez cerrado el inventario previo, instalar AD DS y DNS en DC01 y crear el bosque `ad.terreta.es` (NetBIOS `TERRETA`). PC01 debe usar 10.10.20.10 para DNS. Desde PC01 comprobar:
 
 ```powershell
-Resolve-DnsName -Type SRV _ldap._tcp.dc._msdcs.ad.terreta.test
-nltest /dsgetdc:ad.terreta.test
+Resolve-DnsName -Type SRV _ldap._tcp.dc._msdcs.ad.terreta.es
+nltest /dsgetdc:ad.terreta.es
 ```
 
 Guardar el destino SRV y el controlador localizado. Unir PC01 al dominio, reiniciar y validar con `Test-ComputerSecureChannel` y `whoami` en la sesión de dominio.

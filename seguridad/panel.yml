@@ -1,16 +1,16 @@
 # Fragmento para MON01. Integrar sin duplicar claves.
 opensearchDashboards.branding:
   applicationTitle: "Terreta | Seguridad"
-  faviconUrl: "https://marca.ad.terreta.test/favicon.png"
+  faviconUrl: "https://marca.ad.terreta.es/favicon.png"
   loadingLogo:
-    defaultUrl: "https://marca.ad.terreta.test/logo-panel.png"
-    darkModeUrl: "https://marca.ad.terreta.test/logo-panel.png"
+    defaultUrl: "https://marca.ad.terreta.es/logo-panel.png"
+    darkModeUrl: "https://marca.ad.terreta.es/logo-panel.png"
   mark:
-    defaultUrl: "https://marca.ad.terreta.test/favicon.png"
-    darkModeUrl: "https://marca.ad.terreta.test/favicon.png"
+    defaultUrl: "https://marca.ad.terreta.es/favicon.png"
+    darkModeUrl: "https://marca.ad.terreta.es/favicon.png"
 opensearch_security.ui.basicauth:
   login:
     title: "Terreta"
     subtitle: "Monitorización de la tienda piloto"
     showbrandimage: true
-    brandimage: "https://marca.ad.terreta.test/logo-panel.png"
+    brandimage: "https://marca.ad.terreta.es/logo-panel.png"

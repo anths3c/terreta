@@ -13,5 +13,6 @@
 | 2026-12-24 | DC01 · Único adaptador habilitado en TERRETA-LAB | [R02 verificado por revisión manual e inventario](fases/03-windows-server/evidencias/P09.md) |
 | 2026-12-24 | DC01 · Instalación de AD DS | [Operación correcta, sin reinicio solicitado](fases/04-active-directory/evidencias/P11.md) · Promoción pendiente |
 | 2026-12-24 | DC01 · Prueba previa a la creación del bosque | [Success, aviso DNS analizado](fases/04-active-directory/evidencias/P11.md) · R03 en curso |
+| 2026-12-24 | DC01 · Selección de ad.terreta.es antes de la promoción | [Segunda comprobación correcta](fases/04-active-directory/evidencias/P11.md) · R03 en curso |
 
 Registrar cambios futuros con equipo, alcance, evidencia y procedimiento de reversión. No introducir secretos.

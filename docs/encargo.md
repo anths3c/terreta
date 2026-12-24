@@ -39,6 +39,6 @@ El departamento de IT debe definir e implantar una solución centralizada, con W
 
 ## Condiciones de ejecución
 
-Entorno virtual local de 32 GB de RAM; direccionamiento privado y dominio reservado para pruebas. Se utilizarán credenciales exclusivas del laboratorio; nunca se guardarán secretos en GitHub. Ninguna fase se dará por aceptada sin verificaciones documentadas.
+Entorno virtual local de 32 GB de RAM con direccionamiento privado. El nombre ad.terreta.es solo se usa en el DNS del laboratorio aislado. No se presupone control del dominio público. Se utilizarán credenciales exclusivas del laboratorio; nunca se guardarán secretos en GitHub. Ninguna fase se dará por aceptada sin verificaciones documentadas.
 
 [Consultar criterios de aceptación](requisitos.md).
