@@ -1,8 +1,8 @@
 # Terreta · Infraestructura de una tienda piloto
 
-**DC01 arranca con Windows Server 2025 Standard Evaluation.** Tras cambiar el nombre y reiniciar, comprobé los 4 GiB de RAM y el servicio de VirtualBox. [AD DS está instalado](fases/04-active-directory/evidencias/P11.md). Tras el reinicio, Windows muestra `TERRETA\Administrador`. Queda pendiente validar el dominio y DNS.
+**El bosque y el dominio raíz de Terreta están creados.** Las [consultas de Active Directory en DC01](fases/04-active-directory/evidencias/P11.md) confirman un único dominio, `ad.terreta.es`, con nombre corto `TERRETA`. El dominio y el bosque tienen nivel funcional 2025. Falta validar el descubrimiento de DC01 por DNS.
 
-![Comprobación de DC01 en PowerShell, servidor independiente y VBoxService activo](fases/03-windows-server/evidencias/03-dc01-configuracion-inicial.webp)
+![Dominio y bosque verificados en PowerShell](fases/04-active-directory/evidencias/05-dc01-dominio-bosque.webp)
 
 [Instalación y pruebas](fases/03-windows-server/evidencias/P09.md) · [Incidencia de virtualización resuelta](incidencias/README.md) · [Estado de la v1](progreso.md)
 
@@ -20,7 +20,7 @@ En Terreta, un supermercado valenciano ficticio, Ana necesita consultar contrato
 
 ## Hoja de ruta
 
-1. Verificar la promoción de DC01 y comprobar el enrutamiento entre usuarios y servidores.
+1. Validar los registros DNS de DC01 y comprobar el enrutamiento entre usuarios y servidores.
 2. Desplegar el dominio, incorporar PC01 y recoger las pruebas de acceso.
 3. Integrar MON01, ejecutar el incidente controlado y comprobar la recuperación de los permisos originales.
 

@@ -17,10 +17,11 @@
 - [x] [Instalación del rol AD DS en DC01](fases/04-active-directory/evidencias/P11.md).
 - [x] [Prueba previa de ad.terreta.es superada con aviso de delegación DNS](fases/04-active-directory/evidencias/P11.md).
 - [x] [Pantalla de inicio de sesión con el prefijo TERRETA](fases/04-active-directory/evidencias/P11.md).
+- [x] [Bosque y dominio raíz ad.terreta.es · niveles funcionales 2025](fases/04-active-directory/evidencias/P11.md).
 
 ## Pendiente de ejecución o evidencia
 - [ ] R08 · [Comprobar segmentos](docs/red.md) y [simular 802.1Q](red/packet-tracer/README.md).
-- [ ] R03–R04 · [Dominio, DNS y PC01](docs/identidad.md).
+- [ ] R03–R04 · [Descubrimiento DNS e incorporación de PC01](docs/identidad.md).
 - [ ] R06–R07 · [Comparar permisos y GPO de Ana y Leo](docs/identidad.md).
 - [ ] R11 · [Verificar MON01 y documentar un incidente](seguridad/README.md).
 - [ ] R13 · [Validar identidad visual y PDF](seguridad/README.md).
