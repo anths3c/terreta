@@ -18,6 +18,7 @@
 - [x] [Prueba previa de ad.terreta.es superada con aviso de delegación DNS](fases/04-active-directory/evidencias/P11.md).
 - [x] [Pantalla de inicio de sesión con el prefijo TERRETA](fases/04-active-directory/evidencias/P11.md).
 - [x] [Bosque y dominio raíz ad.terreta.es · niveles funcionales 2025](fases/04-active-directory/evidencias/P11.md).
+- [x] [DC01 identificado como controlador de escritura y catálogo global](fases/04-active-directory/evidencias/P11.md).
 
 ## Pendiente de ejecución o evidencia
 - [ ] R08 · [Comprobar segmentos](docs/red.md) y [simular 802.1Q](red/packet-tracer/README.md).
