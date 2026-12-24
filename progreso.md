@@ -7,6 +7,10 @@
 - [x] [SVM habilitado y arranque de la VM](incidencias/README.md#inc-001).
 - [x] [Windows Server 2025, nombre DC01 y servicio de integración](fases/03-windows-server/evidencias/P09.md).
 
+## Comprobado el 24/12/2026
+
+- [x] [Activación temporal, Windows Update e instantánea base de DC01](fases/03-windows-server/evidencias/P09.md).
+
 ## Pendiente de ejecución o evidencia
 
 - [ ] R02 · [Completar aislamiento e inventario](scripts/README.md).

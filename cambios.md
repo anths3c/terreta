@@ -7,5 +7,6 @@
 | 2026-12-23 | Anfitrión · Activación de SVM en UEFI | [INC-001 resuelta](incidencias/README.md#inc-001) |
 | 2026-12-23 | DC01 · Instalación de Server 2025, Guest Additions y cambio de nombre | [Validación y recuperación](fases/03-windows-server/evidencias/P09.md) · R02 en curso |
 | 2026-12-23 | Alcance de la v1, red, preparación de DC01, simulación y MON01 propio | [Archivos y diseño](docs/requisitos.md) pendientes de pruebas en el laboratorio |
+| 2026-12-24 | DC01 · Activación y actualizaciones comprobadas. Instantánea DC01-00-Sistema-Base | [Evidencias y recuperación](fases/03-windows-server/evidencias/P09.md) · Red interna pendiente |
 
 Registrar cambios futuros con equipo, alcance, evidencia y procedimiento de reversión. No introducir secretos.
