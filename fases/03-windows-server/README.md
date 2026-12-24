@@ -6,11 +6,11 @@
 
 ## Plan de ejecución y registros técnicos
 
-- [ ] [P09 · Servidor aislado](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p09.md) — [Instalación y comprobaciones de DC01](evidencias/P09.md).
-- [ ] [P10 · Inventario de servicios](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p10.md) — crear evidencias/P10.md al realizarla.
+- [ ] P09 · Servidor aislado — [Instalación y comprobaciones de DC01](evidencias/P09.md).
+- [ ] P10 · Inventario de servicios — crear evidencias/P10.md al realizarla.
 
 ## Entregables
 
 Ficha de VM, versión, hostname, dirección, comprobaciones y punto de partida.
 
-**Estado:** en curso. DC01 arranca como servidor independiente con 4 GiB de RAM. Falta validar la red interna y el inventario de roles. [Requisitos del encargo](../../docs/requisitos.md).
+**Estado:** en curso. DC01 arranca como servidor independiente con 4 GiB de RAM. Se registró un único rol instalado. Falta confirmar que solo está habilitado el adaptador interno en VirtualBox. [Requisitos del encargo](../../docs/requisitos.md).
