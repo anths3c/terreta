@@ -16,6 +16,7 @@
 - [x] R02 · [Solo el adaptador 1 en TERRETA-LAB](fases/03-windows-server/evidencias/P09.md).
 - [x] [Instalación del rol AD DS en DC01](fases/04-active-directory/evidencias/P11.md).
 - [x] [Prueba previa de ad.terreta.es superada con aviso de delegación DNS](fases/04-active-directory/evidencias/P11.md).
+- [x] [Pantalla de inicio de sesión con el prefijo TERRETA](fases/04-active-directory/evidencias/P11.md).
 
 ## Pendiente de ejecución o evidencia
 - [ ] R08 · [Comprobar segmentos](docs/red.md) y [simular 802.1Q](red/packet-tracer/README.md).

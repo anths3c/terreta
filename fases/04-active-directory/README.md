@@ -6,7 +6,7 @@
 
 ## Plan de ejecución y registros técnicos
 
-- [ ] [P11 · Primer dominio de Terreta](evidencias/P11.md) · Rol instalado, promoción pendiente.
+- [ ] [P11 · Primer dominio de Terreta](evidencias/P11.md) · Pantalla de dominio registrada, pendiente de validación en PowerShell.
 - [ ] P12 · Usuarios, OU y grupos — crear evidencias/P12.md al realizarla.
 - [ ] P13 · Localización de dominio — crear evidencias/P13.md al realizarla.
 - [ ] P14 · Ámbito DHCP de oficina — crear evidencias/P14.md al realizarla.

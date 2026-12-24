@@ -1,6 +1,6 @@
 # Terreta · Infraestructura de una tienda piloto
 
-**DC01 arranca con Windows Server 2025 Standard Evaluation.** Tras cambiar el nombre y reiniciar, comprobé los 4 GiB de RAM y el servicio de VirtualBox. [AD DS está instalado](fases/04-active-directory/evidencias/P11.md). El equipo sigue en `WORKGROUP`. La promoción a controlador de dominio está pendiente.
+**DC01 arranca con Windows Server 2025 Standard Evaluation.** Tras cambiar el nombre y reiniciar, comprobé los 4 GiB de RAM y el servicio de VirtualBox. [AD DS está instalado](fases/04-active-directory/evidencias/P11.md). Tras el reinicio, Windows muestra `TERRETA\Administrador`. Queda pendiente validar el dominio y DNS.
 
 ![Comprobación de DC01 en PowerShell, servidor independiente y VBoxService activo](fases/03-windows-server/evidencias/03-dc01-configuracion-inicial.webp)
 
@@ -20,7 +20,7 @@ En Terreta, un supermercado valenciano ficticio, Ana necesita consultar contrato
 
 ## Hoja de ruta
 
-1. Promocionar DC01 y comprobar el enrutamiento entre usuarios y servidores.
+1. Verificar la promoción de DC01 y comprobar el enrutamiento entre usuarios y servidores.
 2. Desplegar el dominio, incorporar PC01 y recoger las pruebas de acceso.
 3. Integrar MON01, ejecutar el incidente controlado y comprobar la recuperación de los permisos originales.
 
