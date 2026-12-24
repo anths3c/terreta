@@ -11,5 +11,6 @@
 | 2026-12-24 | DC01 · De APIPA a IPv4 manual 10.10.20.10/24 | [Captura y comprobación local](fases/03-windows-server/evidencias/P09.md) · R02 en curso |
 | 2026-12-24 | DC01 · Inventario previo a AD DS | [FileAndStorage-Services como único rol instalado](fases/03-windows-server/evidencias/P09.md) |
 | 2026-12-24 | DC01 · Único adaptador habilitado en TERRETA-LAB | [R02 verificado por revisión manual e inventario](fases/03-windows-server/evidencias/P09.md) |
+| 2026-12-24 | DC01 · Instalación de AD DS | [Operación correcta, sin reinicio solicitado](fases/04-active-directory/evidencias/P11.md) · Promoción pendiente |
 
 Registrar cambios futuros con equipo, alcance, evidencia y procedimiento de reversión. No introducir secretos.

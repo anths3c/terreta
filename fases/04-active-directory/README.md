@@ -6,13 +6,13 @@
 
 ## Plan de ejecución y registros técnicos
 
-- [ ] [P11 · Primer dominio de Terreta](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p11.md) — crear evidencias/P11.md al realizarla.
-- [ ] [P12 · Usuarios, OU y grupos](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p12.md) — crear evidencias/P12.md al realizarla.
-- [ ] [P13 · Localización de dominio](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p13.md) — crear evidencias/P13.md al realizarla.
-- [ ] [P14 · Ámbito DHCP de oficina](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p14.md) — crear evidencias/P14.md al realizarla.
+- [ ] [P11 · Primer dominio de Terreta](evidencias/P11.md) · Rol instalado, promoción pendiente.
+- [ ] P12 · Usuarios, OU y grupos — crear evidencias/P12.md al realizarla.
+- [ ] P13 · Localización de dominio — crear evidencias/P13.md al realizarla.
+- [ ] P14 · Ámbito DHCP de oficina — crear evidencias/P14.md al realizarla.
 
 ## Entregables
 
 Inventario de identidad, consulta SRV/A, ámbito DHCP y prueba de una concesión solo si se despliega.
 
-**Estado:** pendiente de implantación. Los procedimientos enlazados sirven como guías técnicas; cada verificación de aceptación se documentará con su resultado observado. [Requisitos del encargo](../../docs/requisitos.md).
+**Estado:** en curso. Los procedimientos enlazados sirven como guías técnicas; cada verificación de aceptación se documentará con su resultado observado. [Requisitos del encargo](../../docs/requisitos.md).

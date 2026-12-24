@@ -1,6 +1,6 @@
 # Terreta · Infraestructura de una tienda piloto
 
-**DC01 arranca con Windows Server 2025 Standard Evaluation.** Tras cambiar el nombre y reiniciar, comprobé los 4 GiB de RAM y el servicio de VirtualBox. El equipo sigue en `WORKGROUP`. La promoción a controlador de dominio está pendiente.
+**DC01 arranca con Windows Server 2025 Standard Evaluation.** Tras cambiar el nombre y reiniciar, comprobé los 4 GiB de RAM y el servicio de VirtualBox. [AD DS está instalado](fases/04-active-directory/evidencias/P11.md). El equipo sigue en `WORKGROUP`. La promoción a controlador de dominio está pendiente.
 
 ![Comprobación de DC01 en PowerShell, servidor independiente y VBoxService activo](fases/03-windows-server/evidencias/03-dc01-configuracion-inicial.webp)
 
@@ -13,14 +13,14 @@ En Terreta, un supermercado valenciano ficticio, Ana necesita consultar contrato
 | Entrega | Estado | Prueba decisiva |
 | --- | --- | --- |
 | [DC01 y red](fases/03-windows-server/evidencias/P09.md) | Verificado | Instantánea, aislamiento, IP fija e inventario previo a AD DS |
-| [Dominio y DNS](docs/identidad.md) | Pendiente | PC01 encuentra DC01 por DNS e inicia sesión en el dominio |
+| [Dominio y DNS](docs/identidad.md) | En curso | PC01 encuentra DC01 por DNS e inicia sesión en el dominio |
 | [Permisos y GPO](docs/identidad.md) | Pendiente | Ana lee sin modificar, Leo recibe acceso denegado y la GPO se aplica solo a recepción |
 | [Segmentación](docs/red.md) | Diseño | Cuatro redes internas y una simulación 802.1Q independiente |
 | [MON01](seguridad/README.md) | Configuración preparada | Alerta propia, investigación cerrada y panel e informe con la marca de Terreta |
 
 ## Hoja de ruta
 
-1. Instalar AD DS en DC01 y comprobar el enrutamiento entre usuarios y servidores.
+1. Promocionar DC01 y comprobar el enrutamiento entre usuarios y servidores.
 2. Desplegar el dominio, incorporar PC01 y recoger las pruebas de acceso.
 3. Integrar MON01, ejecutar el incidente controlado y comprobar la recuperación de los permisos originales.
 
