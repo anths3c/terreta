@@ -29,5 +29,6 @@
 | 2026-12-24 | DC01 · Diagnóstico general | [DFSREvent y SystemLog pendientes de análisis](fases/04-active-directory/evidencias/P11.md#diagnóstico-general-de-dc01) · Sin cambios de configuración. |
 | 2026-12-25 | DC01 · Análisis de DFS Replication | [Contacto y actualización de configuración recuperados](fases/04-active-directory/evidencias/P11.md#recuperación-de-dfsr) · Pendiente repetir DFSREvent. |
 | 2026-12-25 | DC01 · Sistema | [Detalle de TPM-WMI 1801 revisado](fases/04-active-directory/evidencias/P11.md#evento-1801-en-sistema). Sin cambios en el firmware. |
+| 2026-12-25 | DC01 · Información del sistema | [Arranque seguro indicado como no compatible](fases/04-active-directory/evidencias/P11.md#estado-del-arranque-en-dc01). Pendiente confirmar el modo de BIOS. |
 
 Registrar cambios futuros con equipo, alcance, evidencia y procedimiento de reversión. No introducir secretos.

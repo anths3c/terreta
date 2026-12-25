@@ -20,7 +20,7 @@ En Terreta, un supermercado valenciano ficticio, Ana necesita consultar contrato
 
 ## Hoja de ruta
 
-1. Repetir DFSREvent tras la [recuperación observada en DC01](fases/04-active-directory/evidencias/P11.md#recuperación-de-dfsr) y comprobar el [estado del arranque seguro en DC01](fases/04-active-directory/evidencias/P11.md#evento-1801-en-sistema). Comprobar el enrutamiento entre usuarios y servidores.
+1. Repetir DFSREvent tras la [recuperación observada en DC01](fases/04-active-directory/evidencias/P11.md#recuperación-de-dfsr) y comprobar el [modo de BIOS de DC01](fases/04-active-directory/evidencias/P11.md#estado-del-arranque-en-dc01). Comprobar el enrutamiento entre usuarios y servidores.
 2. Desplegar el dominio, incorporar PC01 y recoger las pruebas de acceso.
 3. Integrar MON01, ejecutar el incidente controlado y comprobar la recuperación de los permisos originales.
 
