@@ -27,5 +27,6 @@
 | 2026-12-24 | DC01 · Inventario SMB | [SYSVOL y NETLOGON publicados](fases/04-active-directory/evidencias/P11.md#sysvol-y-netlogon) · Consulta de solo lectura. |
 | 2026-12-24 | DC01 · DCDiag | [Lectura de SYSVOL y NETLOGON verificada desde DC01](fases/04-active-directory/evidencias/P11.md#lectura-de-sysvol-y-netlogon) · Diagnóstico sin cambios de configuración. |
 | 2026-12-24 | DC01 · Diagnóstico general | [DFSREvent y SystemLog pendientes de análisis](fases/04-active-directory/evidencias/P11.md#diagnóstico-general-de-dc01) · Sin cambios de configuración. |
+| 2026-12-25 | DC01 · Análisis de DFS Replication | [Contacto y actualización de configuración recuperados](fases/04-active-directory/evidencias/P11.md#recuperación-de-dfsr) · Pendiente repetir DFSREvent. |
 
 Registrar cambios futuros con equipo, alcance, evidencia y procedimiento de reversión. No introducir secretos.

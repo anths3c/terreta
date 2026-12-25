@@ -30,8 +30,12 @@
 
 - [x] [DC01 superó Connectivity y NetLogons](fases/04-active-directory/evidencias/P11.md#lectura-de-sysvol-y-netlogon).
 
+## 25/12/2026
+
+- [x] [Recuperación de DFSR documentada con los eventos 1206, 4602 y 6018](fases/04-active-directory/evidencias/P11.md#recuperación-de-dfsr).
+
 ## Pendiente de ejecución o evidencia
-- [ ] [Investigar DFSREvent y el evento 1801 de SystemLog en DC01](fases/04-active-directory/evidencias/P11.md#diagnóstico-general-de-dc01).
+- [ ] [Repetir DFSREvent tras la ventana de 24 horas e investigar el evento 1801 de SystemLog en DC01](fases/04-active-directory/evidencias/P11.md#diagnóstico-general-de-dc01).
 - [ ] R08 · [Comprobar segmentos](docs/red.md) y [simular 802.1Q](red/packet-tracer/README.md).
 - [ ] R04 · [Descubrimiento desde PC01 e incorporación al dominio](docs/identidad.md).
 - [ ] R06–R07 · [Comparar permisos y GPO de Ana y Leo](docs/identidad.md).
