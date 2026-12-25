@@ -22,7 +22,7 @@ En Terreta, un supermercado valenciano ficticio, Ana necesita consultar contrato
 
 ## Hoja de ruta
 
-1. Repetir DFSREvent tras la [recuperación observada en DC01](fases/04-active-directory/evidencias/P11.md#recuperación-de-dfsr). Comprobar el enrutamiento entre usuarios y servidores.
+1. Identificar la función de E: en el [disco virtual de DC01](fases/04-active-directory/evidencias/P11.md#inventario-del-disco-virtual) antes de decidir sobre UEFI. Repetir DFSREvent tras la [recuperación observada en DC01](fases/04-active-directory/evidencias/P11.md#recuperación-de-dfsr). Comprobar el enrutamiento entre usuarios y servidores.
 2. Desplegar el dominio, incorporar PC01 y recoger las pruebas de acceso.
 3. Integrar MON01, ejecutar el incidente controlado y comprobar la recuperación de los permisos originales.
 

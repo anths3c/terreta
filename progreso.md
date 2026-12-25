@@ -38,7 +38,10 @@
 
 - [x] [BIOS heredada confirmada en DC01. Secure Boot no disponible](fases/04-active-directory/evidencias/P11.md#estado-del-arranque-en-dc01).
 
+- [x] [Disco virtual de DC01 inventariado y MBR confirmado](fases/04-active-directory/evidencias/P11.md#inventario-del-disco-virtual).
+
 ## Pendiente de ejecución o evidencia
+- [ ] Identificar E: dentro de DC01 antes de evaluar la migración a UEFI.
 - [ ] [Repetir DFSREvent en DC01 tras la ventana de 24 horas](fases/04-active-directory/evidencias/P11.md#diagnóstico-general-de-dc01).
 - [ ] R08 · [Comprobar segmentos](docs/red.md) y [simular 802.1Q](red/packet-tracer/README.md).
 - [ ] R04 · [Descubrimiento desde PC01 e incorporación al dominio](docs/identidad.md).
