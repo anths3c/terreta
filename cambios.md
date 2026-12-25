@@ -33,5 +33,6 @@
 | 2026-12-25 | DC01 · Firmware virtual | [Modo heredado confirmado](fases/04-active-directory/evidencias/P11.md#estado-del-arranque-en-dc01). Se documenta la limitación sin cambiar el arranque. |
 | 2026-12-25 | DC01 · Disco 0 | [MBR confirmado y tres particiones inventariadas](fases/04-active-directory/evidencias/P11.md#inventario-del-disco-virtual). Consulta de solo lectura. |
 | 2026-12-25 | DC01 · Windows RE | [E: identificada como ubicación de Windows RE](fases/04-active-directory/evidencias/P11.md#ubicación-de-windows-re). Sin cambios en las particiones. |
+| 2026-12-25 | DC01 · Características | [Instalado Windows Server Backup](fases/04-active-directory/evidencias/P11.md#instalación-de-windows-server-backup). Copia completa pendiente. |
 
 Registrar cambios futuros con equipo, alcance, evidencia y procedimiento de reversión. No introducir secretos.
