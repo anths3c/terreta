@@ -18,9 +18,11 @@ En Terreta, un supermercado valenciano ficticio, Ana necesita consultar contrato
 | [Segmentación](docs/red.md) | Diseño | Cuatro redes internas y una simulación 802.1Q independiente |
 | [MON01](seguridad/README.md) | Configuración preparada | Alerta propia, investigación cerrada y panel e informe con la marca de Terreta |
 
+**Limitación de DC01.** [La máquina virtual arranca en modo heredado](fases/04-active-directory/evidencias/P11.md#estado-del-arranque-en-dc01) y carece de Secure Boot. El evento 1801 está documentado sin dar por aplicada la actualización de certificados.
+
 ## Hoja de ruta
 
-1. Repetir DFSREvent tras la [recuperación observada en DC01](fases/04-active-directory/evidencias/P11.md#recuperación-de-dfsr) y comprobar el [modo de BIOS de DC01](fases/04-active-directory/evidencias/P11.md#estado-del-arranque-en-dc01). Comprobar el enrutamiento entre usuarios y servidores.
+1. Repetir DFSREvent tras la [recuperación observada en DC01](fases/04-active-directory/evidencias/P11.md#recuperación-de-dfsr). Comprobar el enrutamiento entre usuarios y servidores.
 2. Desplegar el dominio, incorporar PC01 y recoger las pruebas de acceso.
 3. Integrar MON01, ejecutar el incidente controlado y comprobar la recuperación de los permisos originales.
 

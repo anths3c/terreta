@@ -36,10 +36,10 @@
 
 - [x] [Evento 1801 identificado en el firmware virtual de DC01](fases/04-active-directory/evidencias/P11.md#evento-1801-en-sistema).
 
-- [x] [Windows informa de arranque seguro no compatible en DC01](fases/04-active-directory/evidencias/P11.md#estado-del-arranque-en-dc01).
+- [x] [BIOS heredada confirmada en DC01. Secure Boot no disponible](fases/04-active-directory/evidencias/P11.md#estado-del-arranque-en-dc01).
 
 ## Pendiente de ejecución o evidencia
-- [ ] [Repetir DFSREvent tras la ventana de 24 horas y confirmar el modo de BIOS de DC01](fases/04-active-directory/evidencias/P11.md#diagnóstico-general-de-dc01).
+- [ ] [Repetir DFSREvent en DC01 tras la ventana de 24 horas](fases/04-active-directory/evidencias/P11.md#diagnóstico-general-de-dc01).
 - [ ] R08 · [Comprobar segmentos](docs/red.md) y [simular 802.1Q](red/packet-tracer/README.md).
 - [ ] R04 · [Descubrimiento desde PC01 e incorporación al dominio](docs/identidad.md).
 - [ ] R06–R07 · [Comparar permisos y GPO de Ana y Leo](docs/identidad.md).

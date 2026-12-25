@@ -30,5 +30,6 @@
 | 2026-12-25 | DC01 · Análisis de DFS Replication | [Contacto y actualización de configuración recuperados](fases/04-active-directory/evidencias/P11.md#recuperación-de-dfsr) · Pendiente repetir DFSREvent. |
 | 2026-12-25 | DC01 · Sistema | [Detalle de TPM-WMI 1801 revisado](fases/04-active-directory/evidencias/P11.md#evento-1801-en-sistema). Sin cambios en el firmware. |
 | 2026-12-25 | DC01 · Información del sistema | [Arranque seguro indicado como no compatible](fases/04-active-directory/evidencias/P11.md#estado-del-arranque-en-dc01). Pendiente confirmar el modo de BIOS. |
+| 2026-12-25 | DC01 · Firmware virtual | [Modo heredado confirmado](fases/04-active-directory/evidencias/P11.md#estado-del-arranque-en-dc01). Se documenta la limitación sin cambiar el arranque. |
 
 Registrar cambios futuros con equipo, alcance, evidencia y procedimiento de reversión. No introducir secretos.
