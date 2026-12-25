@@ -40,8 +40,10 @@
 
 - [x] [Disco virtual de DC01 inventariado y MBR confirmado](fases/04-active-directory/evidencias/P11.md#inventario-del-disco-virtual).
 
+- [x] [Windows RE habilitado en el disco 0, partición 3 (E:) de DC01](fases/04-active-directory/evidencias/P11.md#ubicación-de-windows-re).
+
 ## Pendiente de ejecución o evidencia
-- [ ] Identificar E: dentro de DC01 antes de evaluar la migración a UEFI.
+- [ ] Preparar y verificar una copia completa de DC01 antes de evaluar la migración a UEFI.
 - [ ] [Repetir DFSREvent en DC01 tras la ventana de 24 horas](fases/04-active-directory/evidencias/P11.md#diagnóstico-general-de-dc01).
 - [ ] R08 · [Comprobar segmentos](docs/red.md) y [simular 802.1Q](red/packet-tracer/README.md).
 - [ ] R04 · [Descubrimiento desde PC01 e incorporación al dominio](docs/identidad.md).
