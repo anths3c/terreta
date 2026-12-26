@@ -35,5 +35,6 @@
 | 2026-12-25 | DC01 · Windows RE | [E: identificada como ubicación de Windows RE](fases/04-active-directory/evidencias/P11.md#ubicación-de-windows-re). Sin cambios en las particiones. |
 | 2026-12-25 | DC01 · Características | [Instalado Windows Server Backup](fases/04-active-directory/evidencias/P11.md#instalación-de-windows-server-backup). Copia completa pendiente. |
 | 2026-12-26 | DC01 · Almacenamiento virtual | [VDI de 100 GB seleccionado en VirtualBox](fases/04-active-directory/evidencias/P11.md#disco-virtual-para-copias). Pendiente comprobar la detección en Windows. |
+| 2026-12-26 | DC01 · Administración de discos | [El disco de copias no aparece en la primera comprobación](fases/04-active-directory/evidencias/P11.md#detección-en-windows). Pendiente diagnóstico. |
 
 Registrar cambios futuros con equipo, alcance, evidencia y procedimiento de reversión. No introducir secretos.
