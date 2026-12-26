@@ -6,4 +6,14 @@
     <description>Terreta: miembro fuera de la lista autorizada en GG_Recepcion: $(account)</description>
     <group>access_review,</group>
   </rule>
+
+  <!-- Wazuh 4.14: 60141 identifica altas en grupos globales de seguridad. -->
+  <rule id="110902" level="7">
+    <if_sid>60141</if_sid>
+    <field name="win.system.eventID" type="pcre2">^4728$</field>
+    <field name="win.eventdata.targetUserName" type="pcre2">(?i)^GG_Recepcion$</field>
+    <description>Terreta: alta en GG_Recepcion. SID añadido: $(win.eventdata.memberSid). Cuenta que realizó el cambio: $(win.eventdata.subjectUserName).</description>
+    <group>terreta_group_add,</group>
+  </rule>
 </group>
+
