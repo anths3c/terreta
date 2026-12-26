@@ -38,7 +38,37 @@ Configuré IPv4 manualmente en las cuatro redes internas, sin salida a Internet.
 | enp0s9 | UP | 10.10.30.1/24 | 10.10.30.0/24 |
 | enp0s10 | UP | 10.10.99.1/24 | 10.10.99.0/24 |
 
-Las cuatro rutas aparecen con `proto kernel scope link`. No aparece ruta por defecto. Falta contrastar las MAC de los adaptadores 2 a 4 con VirtualBox y probar el tráfico entre equipos. Antes de habilitar el reenvío hay que revisar el filtrado y el acceso de gestión.
+Las cuatro rutas aparecen con `proto kernel scope link`. No aparece ruta por defecto.
+
+## Filtrado inicial de FW01
+
+El 26/12/2026 cotejé las MAC de [VirtualBox](../red/evidencias/52-adaptadores.webp) con [ip -br link y las reglas activas](../red/evidencias/53-nftables.png). Así identifiqué la interfaz de gestión antes de limitar SSH.
+
+| Adaptador | MAC | Interfaz | Red |
+| --- | --- | --- | --- |
+| 1 | 08:00:27:ef:6c:a2 | enp0s3 | TERRETA-USUARIOS |
+| 2 | 08:00:27:45:46:3f | enp0s8 | TERRETA-LAB |
+| 3 | 08:00:27:7d:f4:48 | enp0s9 | TERRETA-INVITADOS |
+| 4 | 08:00:27:8e:89:f2 | enp0s10 | TERRETA-GESTION |
+
+Al inicio, `net.ipv4.ip_forward` valía 0, nftables no mostraba reglas y SSH escuchaba en el puerto 22 por IPv4 e IPv6. Edité `/etc/nftables.conf` desde la consola de VirtualBox.
+
+| Cadena | Política | Excepciones |
+| --- | --- | --- |
+| input | drop | Loopback, tráfico establecido o relacionado y, desde 10.10.99.0/24 por enp0s10, TCP 22 y solicitudes de eco IPv4 |
+| forward | drop | Tráfico establecido o relacionado |
+| output | accept | Sin restricciones adicionales |
+
+Las cadenas input y forward descartan paquetes con estado inválido. La tabla inet incluye IPv6 y las excepciones de gestión son IPv4.
+
+```bash
+sudo nft -c -f /etc/nftables.conf
+sudo systemctl enable --now nftables
+systemctl status nftables
+sudo nft list ruleset
+```
+
+La validación terminó sin errores. El servicio figura como `enabled`, `active (exited)` y `0/SUCCESS`. El listado del kernel confirma las tres políticas. Queda comprobar la persistencia tras reiniciar, habilitar el reenvío IPv4 y probar accesos permitidos y denegados desde otros equipos.
 
 ## Pruebas que deben quedar registradas
 

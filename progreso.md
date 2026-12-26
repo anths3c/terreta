@@ -68,7 +68,10 @@
 - [x] [P12 · Tres grupos de seguridad, ámbitos y anidamiento comprobados](fases/04-active-directory/evidencias/P12.md#anidamiento-y-ámbitos).
 - [x] FW01 · [Ubuntu Server instalado y cuatro rutas conectadas verificadas](docs/red.md#primer-arranque).
 
+- [x] FW01 · [MAC contrastadas y políticas de nftables cargadas](docs/red.md#filtrado-inicial-de-fw01).
+
 ## Pendiente de ejecución o evidencia
+- [ ] FW01 · Habilitar el reenvío IPv4 y comprobar tras reiniciar las reglas y el valor efectivo.
 - [ ] Repetir SystemLog después de la ventana de 60 minutos.
 - [ ] Probar la recuperación de DC01 en un entorno aislado.
 - [ ] R08 · [Comprobar segmentos](docs/red.md) y [simular 802.1Q](red/packet-tracer/README.md).

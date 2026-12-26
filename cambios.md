@@ -46,5 +46,6 @@
 | 2026-12-26 | DC01 · Identidad | [OU, cuentas y pertenencias directas verificadas](fases/04-active-directory/evidencias/P12.md). Se ajustó la lista de cuentas esperadas del script de auditoría. |
 | 2026-12-26 | DC01 · Grupos | [GG_Recepcion anidado en DL_Contratos_Lectura y ámbitos verificados](fases/04-active-directory/evidencias/P12.md#anidamiento-y-ámbitos). Permisos NTFS pendientes. |
 | 2026-12-26 | FW01 · Red | [Instalación y cuatro interfaces estáticas](docs/red.md#primer-arranque). Para aislar FW01, apagar la VM. DC01 conserva su configuración previa. |
+| 2026-12-26 | FW01 · Firewall | [Correspondencia de interfaces y políticas iniciales](docs/red.md#filtrado-inicial-de-fw01). Para revertir, aislar la VM, verificar la copia previa y restaurarla desde consola con el reenvío desactivado. |
 
 Registrar cambios futuros con equipo, alcance, evidencia y procedimiento de reversión. No introducir secretos.
