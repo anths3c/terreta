@@ -50,8 +50,10 @@
 
 - [x] [Windows detecta el disco 1 de 100 GB sin inicializar](fases/04-active-directory/evidencias/P11.md#detección-en-windows).
 
+- [x] [Disco 1 inicializado y en línea con 99,98 GB sin asignar](fases/04-active-directory/evidencias/P11.md#inicialización-del-disco-1).
+
 ## Pendiente de ejecución o evidencia
-- [ ] Inicializar el disco 1 y preparar el volumen de copias.
+- [ ] Crear y verificar el volumen de copias en el disco 1.
 - [ ] Preparar y verificar una copia completa de DC01 antes de evaluar la migración a UEFI.
 - [ ] [Repetir DFSREvent en DC01 tras la ventana de 24 horas](fases/04-active-directory/evidencias/P11.md#diagnóstico-general-de-dc01).
 - [ ] R08 · [Comprobar segmentos](docs/red.md) y [simular 802.1Q](red/packet-tracer/README.md).

@@ -37,5 +37,6 @@
 | 2026-12-26 | DC01 · Almacenamiento virtual | [VDI de 100 GB seleccionado en VirtualBox](fases/04-active-directory/evidencias/P11.md#disco-virtual-para-copias). Pendiente comprobar la detección en Windows. |
 | 2026-12-26 | DC01 · Administración de discos | [El disco de copias no aparece en la primera comprobación](fases/04-active-directory/evidencias/P11.md#detección-en-windows). Pendiente diagnóstico. |
 | 2026-12-26 | DC01 · Administración de discos | [Disco 1 de 100 GB detectado](fases/04-active-directory/evidencias/P11.md#detección-en-windows). Inicialización pendiente. |
+| 2026-12-26 | DC01 · Disco 1 | [Inicialización verificada](fases/04-active-directory/evidencias/P11.md#inicialización-del-disco-1). Volumen pendiente. |
 
 Registrar cambios futuros con equipo, alcance, evidencia y procedimiento de reversión. No introducir secretos.
