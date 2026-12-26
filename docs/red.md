@@ -2,6 +2,10 @@
 
 [Arquitectura](arquitectura.md) · [Preparar DC01](../scripts/README.md) · [Simulación](../red/packet-tracer/README.md)
 
+**Qué hice** · Conecté FW01 a cuatro redes internas de VirtualBox y configuré nftables.  
+**Resultado** · Las interfaces están activas, las políticas están cargadas y el reenvío IPv4 devolvió 1.  
+**Qué falta** · Comprobar la persistencia, definir las excepciones del dominio y probar los flujos entre equipos.
+
 ## 1. Aislar el servidor
 
 [DC01](../fases/03-windows-server/evidencias/P09.md) pasó de NAT a la red interna TERRETA-LAB con 10.10.20.10/24 y sin puerta de enlace inicial. Este segmento se conserva como red de servidores.
@@ -68,7 +72,7 @@ systemctl status nftables
 sudo nft list ruleset
 ```
 
-La validación terminó sin errores. El servicio figura como `enabled`, `active (exited)` y `0/SUCCESS`. El listado del kernel confirma las tres políticas. Queda comprobar la persistencia tras reiniciar, habilitar el reenvío IPv4 y probar accesos permitidos y denegados desde otros equipos.
+La validación terminó sin errores. El servicio figura como `enabled`, `active (exited)` y `0/SUCCESS`. El listado del kernel confirma las tres políticas. Después apliqué `sudo sysctl -p /etc/sysctl.d/99-terreta.conf` y obtuve `net.ipv4.ip_forward = 1`. La política de forward sigue bloqueando las conexiones nuevas entre segmentos. Queda comprobar la persistencia tras reiniciar y probar los flujos entre equipos.
 
 ## Pruebas que deben quedar registradas
 

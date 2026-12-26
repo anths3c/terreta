@@ -1,37 +1,49 @@
-# Terreta · Infraestructura de una tienda piloto
+# Terreta · Modernización de una tienda piloto
 
-**El bosque y el dominio raíz de Terreta están creados.** Las [consultas de Active Directory en DC01](fases/04-active-directory/evidencias/P11.md) confirman un único dominio, `ad.terreta.es`, con nombre corto `TERRETA`. El dominio y el bosque tienen nivel funcional 2025. [El DNS interno anuncia DC01 para LDAP por TCP 389](fases/04-active-directory/evidencias/P13.md) y devuelve 10.10.20.10 como dirección adicional. [La consulta inversa de esa IP devuelve dc01.ad.terreta.es](fases/04-active-directory/evidencias/P13.md#consulta-inversa-desde-dc01) desde el propio servidor. [DCDiag confirmó la lectura de SYSVOL y NETLOGON](fases/04-active-directory/evidencias/P11.md#lectura-de-sysvol-y-netlogon) desde DC01.
+Terreta, una cadena valenciana de supermercados de proximidad, me ha pedido que modernice la informática de una de sus tiendas. En la primera reunión, la responsable de la tienda me planteó una situación concreta.
 
-![Dominio y bosque verificados en PowerShell](fases/04-active-directory/evidencias/05-dc01-dominio-bosque.webp)
+**Jesús, de Recepción, necesita consultar los contratos sin poder modificarlos. Marina, de Administración, no debe acceder a esa carpeta. Si alguien añade a Marina al grupo de Recepción por error, ¿cómo se enterará el equipo de IT?**
 
-[Instalación y pruebas](fases/03-windows-server/evidencias/P09.md) · [Incidencia de virtualización resuelta](incidencias/README.md) · [Estado de la v1](progreso.md)
+En la tienda, cada puesto tiene sus propias cuentas y los documentos están repartidos entre varios equipos. Para saber quién tiene acceso, el equipo tiene que revisar los permisos puesto por puesto. Antes de extender los cambios a otras tiendas, dirección quiere ver una prueba completa, desde el inicio de sesión de Jesús hasta la alerta que provocaría el cambio de grupo de Marina.
 
-[Jesús pertenece a DL_Contratos_Lectura a través de GG_Recepcion](fases/04-active-directory/evidencias/P12.md#anidamiento-y-ámbitos). La lectura efectiva se comprobará en PC01.
+> Caso ficticio de [Anthony Zamora](https://github.com/anths3c). Tanto el encargo como los personajes son inventados. Las comprobaciones documentadas se realizan en un laboratorio de VirtualBox con datos de prueba.
 
-## Qué debe demostrar la v1
+## Cómo he planteado el piloto
 
-En Terreta, un supermercado valenciano ficticio, Jesús necesita consultar contratos desde recepción. Marina, de otro departamento, debe quedar fuera. El piloto termina cuando ambos resultados se pueden reproducir y el equipo de IT ha investigado una desviación de permisos con su propio Wazuh.
+1. **Centralizar las altas y bajas.** Crear una cuenta por persona en Active Directory y agruparlas por departamento. Así, cuando alguien cambia de puesto, IT puede revisar sus grupos en un solo sitio.
+2. **Separar las redes de la tienda.** Colocar un firewall entre los puestos, los servidores, los invitados y la red de gestión. El puesto de Recepción necesita consultar el dominio. Un visitante debe quedar aislado de los sistemas internos.
+3. **Probar el acceso en el mismo ordenador.** Unir PC01 al dominio y aplicar una directiva de grupo (GPO) que muestre el acceso directo solo a Recepción. Probar también la ruta de la carpeta con ambas cuentas para comprobar que los permisos NTFS protegen los archivos aunque alguien conozca la ruta.
+4. **Detectar y corregir un cambio de permisos.** Añadir temporalmente a Marina al grupo de Recepción en una prueba controlada. Comprobar si Wazuh avisa, identificar quién hizo el cambio, retirar la pertenencia y verificar que Marina vuelve a quedar fuera.
 
-| Entrega | Estado | Prueba decisiva |
+## Las cuatro redes de la tienda
+
+```mermaid
+flowchart TB
+    U["Usuarios · 10.10.10.0/24"] --- F["FW01 · Router y firewall"]
+    I["Invitados · 10.10.30.0/24"] --- F
+    F --- S["Servidores · 10.10.20.0/24"]
+    F --- G["Gestión · 10.10.99.0/24"]
+    U --- P["PC01 · Recepción"]
+    S --- D["DC01 · Dominio y DNS"]
+    G --- M["MON01 · Wazuh"]
+```
+
+Las líneas representan conexiones previstas en el diseño. FW01 decide qué tráfico puede cruzar de una red a otra. PC01 y MON01 están pendientes de despliegue.
+
+## Estado de la primera entrega
+
+| Trabajo | Resultado comprobado | Qué falta |
 | --- | --- | --- |
-| [DC01 y red](fases/03-windows-server/evidencias/P09.md) | Verificado | Instantánea, aislamiento, IP fija e inventario previo a AD DS |
-| [Dominio y DNS](docs/identidad.md) | En curso | PC01 encuentra DC01 por DNS e inicia sesión en el dominio |
-| [Permisos y GPO](docs/identidad.md) | Pendiente | Jesús lee sin modificar, Marina recibe acceso denegado y la GPO se aplica solo a recepción |
-| [Segmentación](docs/red.md) | Diseño | Cuatro redes internas y una simulación 802.1Q independiente |
-| [MON01](seguridad/README.md) | Configuración preparada | Alerta propia, investigación cerrada y panel e informe con la marca de Terreta |
+| [DC01](fases/03-windows-server/evidencias/P09.md) · [Dominio](fases/04-active-directory/evidencias/P11.md) y [DNS](fases/04-active-directory/evidencias/P13.md) | Windows Server 2025 funciona como controlador de `ad.terreta.es`. El DNS local permite localizar el controlador. | Localizar el controlador desde PC01 e iniciar sesión. |
+| [Usuarios y grupos](fases/04-active-directory/evidencias/P12.md) | Cuentas y grupos verificados. Jesús pertenece al grupo de lectura a través de Recepción. Marina pertenece a Administración. | Aplicar los permisos a la carpeta y probar ambas cuentas. |
+| [FW01 y segmentación](docs/red.md#filtrado-inicial-de-fw01) | Ubuntu instalado, cuatro interfaces verificadas, reglas de nftables cargadas y reenvío IPv4 activado. | Comprobar la persistencia tras reiniciar, autorizar los servicios del dominio y probar tráfico permitido y bloqueado. |
+| [PC01 y permisos](docs/identidad.md) | Diseño definido. | Unir el puesto al dominio, aplicar la GPO y verificar lectura, escritura y denegación. |
+| [MON01 y alerta de Wazuh](seguridad/README.md) | Regla 110901 preparada para detectar miembros inesperados en Recepción. | Desplegar Wazuh, comprobar la alerta y documentar la investigación y la recuperación. |
 
-**DC01 ya arranca en UEFI.** [La conversión del disco 0 a GPT y el arranque se comprobaron en Windows](fases/04-active-directory/evidencias/P11.md#conversión-a-gpt-y-arranque-uefi). [Secure Boot está activo y la actualización de certificados terminó tras reiniciar](fases/04-active-directory/evidencias/P11.md#secure-boot-y-certificados-actualizados).
+**Siguiente paso.** Arrancar FW01 y comprobar que conserva las cuatro IP, las reglas y el reenvío IPv4. Después configurar la puerta de enlace de DC01 y probar la comunicación desde la red de usuarios.
 
-## Hoja de ruta
+## Documentación
 
-1. Activar el reenvío IPv4 en [FW01](docs/red.md#filtrado-inicial-de-fw01), definir excepciones para el dominio y comprobar el enrutamiento entre usuarios y servidores. Revisar SystemLog en DC01.
-2. Incorporar PC01 y recoger las pruebas de acceso.
-3. Integrar MON01, ejecutar el incidente controlado y comprobar la recuperación de los permisos originales.
-
-**Ampliaciones** · FS01, DC02, DHCP, cajas, logística, segunda sede, VPN, Entra ID y etiquetado 802.1Q en VirtualBox quedan fuera del cierre inicial.
-
-[Encargo](docs/encargo.md) · [Arquitectura](docs/arquitectura.md) · [Criterios de aceptación](docs/requisitos.md) · [Cambios](cambios.md) · [Prácticas complementarias](practicas.md)
+[Encargo de dirección](docs/encargo.md) · [Arquitectura](docs/arquitectura.md) · [Plan de red](docs/red.md) · [Criterios de aceptación](docs/requisitos.md) · [Progreso](progreso.md) · [Incidencias y lecciones aprendidas](incidencias/README.md) · [Cambios](cambios.md) · [Prácticas complementarias](practicas.md)
 
 <img src="assets/terreta.png" width="210" alt="Terreta">
-
-Proyecto personal de [Anthony Zamora](https://github.com/anths3c). Escenario ficticio sin afiliación con marcas reales. Solo se usan datos de laboratorio.

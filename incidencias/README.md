@@ -14,3 +14,19 @@ Get-CimInstance Win32_Processor | Select-Object VirtualizationFirmwareEnabled
 ```
 
 El valor pasó de `False` a `True`. Después arrancó [DC01](../fases/03-windows-server/evidencias/P09.md) en VirtualBox. Para recuperar el ajuste previo habría que apagar las máquinas virtuales y desactivar SVM en la UEFI, lo que impediría usar el laboratorio en su configuración actual.
+
+## INC-002
+
+**DC01 · Evento 1801 y arranque heredado · 26/12/2026**
+
+**Qué hice** · Investigué el aviso de certificados pendientes durante el diagnóstico del controlador.  
+**Resultado** · Secure Boot quedó activo y Windows mostró `UEFICA2023Status = Updated`.  
+**Qué falta** · Repetir la prueba SystemLog fuera de la ventana de los últimos errores.
+
+### Lección aprendida
+
+Para una VM nueva de Windows Server que vaya a usar arranque seguro, conviene configurar UEFI y Secure Boot antes de instalar el sistema. Así se evita tener que convertir después un disco de arranque preparado para BIOS heredada. La actualización de certificados se comprueba por separado.
+
+El piloto no exigía UEFI. El aviso apareció al revisar el registro del sistema de DC01. Tras comprobar el modo de arranque, preparé una copia de seguridad, validé el disco con MBR2GPT y lo convertí de MBR a GPT. Después cambié el firmware virtual a UEFI, activé Secure Boot y revisé el estado de los certificados tras reiniciar.
+
+[Evento original](../fases/04-active-directory/evidencias/P11.md#evento-1801-en-sistema) · [Copia y validación](../fases/04-active-directory/evidencias/P11.md#copia-y-validación-del-disco-0) · [Conversión](../fases/04-active-directory/evidencias/P11.md#conversión-a-gpt-y-arranque-uefi) · [Comprobaciones finales](../fases/04-active-directory/evidencias/P11.md#secure-boot-y-certificados-actualizados)

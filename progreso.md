@@ -70,8 +70,10 @@
 
 - [x] FW01 · [MAC contrastadas y políticas de nftables cargadas](docs/red.md#filtrado-inicial-de-fw01).
 
+- [x] FW01 · [Reenvío IPv4 activado](docs/red.md#filtrado-inicial-de-fw01).
+
 ## Pendiente de ejecución o evidencia
-- [ ] FW01 · Habilitar el reenvío IPv4 y comprobar tras reiniciar las reglas y el valor efectivo.
+- [ ] FW01 · Comprobar tras reiniciar las reglas y el valor efectivo del reenvío IPv4.
 - [ ] Repetir SystemLog después de la ventana de 60 minutos.
 - [ ] Probar la recuperación de DC01 en un entorno aislado.
 - [ ] R08 · [Comprobar segmentos](docs/red.md) y [simular 802.1Q](red/packet-tracer/README.md).
