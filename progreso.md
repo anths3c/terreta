@@ -44,6 +44,10 @@
 
 - [x] [Windows Server Backup instalado en DC01](fases/04-active-directory/evidencias/P11.md#instalación-de-windows-server-backup).
 
+## 26/12/2026
+
+- [x] [VDI de copias de 100 GB seleccionado en el puerto SATA 2 de DC01](fases/04-active-directory/evidencias/P11.md#disco-virtual-para-copias).
+
 ## Pendiente de ejecución o evidencia
 - [ ] Preparar y verificar una copia completa de DC01 antes de evaluar la migración a UEFI.
 - [ ] [Repetir DFSREvent en DC01 tras la ventana de 24 horas](fases/04-active-directory/evidencias/P11.md#diagnóstico-general-de-dc01).
