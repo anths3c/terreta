@@ -18,11 +18,11 @@ En Terreta, un supermercado valenciano ficticio, Ana necesita consultar contrato
 | [Segmentación](docs/red.md) | Diseño | Cuatro redes internas y una simulación 802.1Q independiente |
 | [MON01](seguridad/README.md) | Configuración preparada | Alerta propia, investigación cerrada y panel e informe con la marca de Terreta |
 
-**DC01 ya arranca en UEFI.** [La conversión del disco 0 a GPT y el arranque se comprobaron en Windows](fases/04-active-directory/evidencias/P11.md#conversión-a-gpt-y-arranque-uefi). Secure Boot sigue desactivado. El evento 1801 permanece en seguimiento.
+**DC01 ya arranca en UEFI.** [La conversión del disco 0 a GPT y el arranque se comprobaron en Windows](fases/04-active-directory/evidencias/P11.md#conversión-a-gpt-y-arranque-uefi). [Secure Boot está activo y la actualización de certificados terminó tras reiniciar](fases/04-active-directory/evidencias/P11.md#secure-boot-y-certificados-actualizados).
 
 ## Hoja de ruta
 
-1. Verificar Secure Boot y la actualización de certificados. Revisar Windows RE y los servicios del dominio. Repetir DFSREvent tras la [recuperación observada en DC01](fases/04-active-directory/evidencias/P11.md#recuperación-de-dfsr). Comprobar el enrutamiento entre usuarios y servidores.
+1. Revisar Windows RE y los servicios del dominio. Repetir DFSREvent tras la [recuperación observada en DC01](fases/04-active-directory/evidencias/P11.md#recuperación-de-dfsr). Comprobar el enrutamiento entre usuarios y servidores.
 2. Desplegar el dominio, incorporar PC01 y recoger las pruebas de acceso.
 3. Integrar MON01, ejecutar el incidente controlado y comprobar la recuperación de los permisos originales.
 

@@ -60,8 +60,10 @@
 
 - [x] [Disco 0 convertido a GPT y arranque UEFI confirmado desde Windows](fases/04-active-directory/evidencias/P11.md#conversión-a-gpt-y-arranque-uefi).
 
+- [x] [Secure Boot activo y actualización de certificados confirmada tras reiniciar](fases/04-active-directory/evidencias/P11.md#secure-boot-y-certificados-actualizados).
+
 ## Pendiente de ejecución o evidencia
-- [ ] Verificar Secure Boot y los certificados del evento 1801. Revisar Windows RE y los servicios del dominio.
+- [ ] Revisar Windows RE y los servicios del dominio.
 - [ ] Probar la recuperación de DC01 en un entorno aislado.
 - [ ] [Repetir DFSREvent en DC01 tras la ventana de 24 horas](fases/04-active-directory/evidencias/P11.md#diagnóstico-general-de-dc01).
 - [ ] R08 · [Comprobar segmentos](docs/red.md) y [simular 802.1Q](red/packet-tracer/README.md).

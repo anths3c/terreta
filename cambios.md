@@ -42,5 +42,6 @@
 | 2026-12-26 | DC01 · Windows Server Backup | [Inicio de la copia en F:](fases/04-active-directory/evidencias/P11.md#inicio-de-la-copia-puntual). Pendiente resultado final. |
 | 2026-12-26 | DC01 · Preparación de UEFI | [Copia correcta, contenido revisado y validación del disco 0 superada](fases/04-active-directory/evidencias/P11.md#copia-y-validación-del-disco-0). Sin conversión. |
 | 2026-12-26 | DC01 · Arranque | [Conversión a GPT y arranque UEFI verificado](fases/04-active-directory/evidencias/P11.md#conversión-a-gpt-y-arranque-uefi). Secure Boot sigue desactivado. |
+| 2026-12-26 | DC01 · Secure Boot | [Activación y actualización de certificados verificadas](fases/04-active-directory/evidencias/P11.md#secure-boot-y-certificados-actualizados). El estado pasó de InProgress a Updated tras reiniciar. |
 
 Registrar cambios futuros con equipo, alcance, evidencia y procedimiento de reversión. No introducir secretos.
