@@ -66,6 +66,7 @@
 - [x] [OU, usuarios y pertenencias directas comprobadas](fases/04-active-directory/evidencias/P12.md).
 
 - [x] [P12 · Tres grupos de seguridad, ámbitos y anidamiento comprobados](fases/04-active-directory/evidencias/P12.md#anidamiento-y-ámbitos).
+- [x] FW01 · [Ubuntu Server instalado y cuatro rutas conectadas verificadas](docs/red.md#primer-arranque).
 
 ## Pendiente de ejecución o evidencia
 - [ ] Repetir SystemLog después de la ventana de 60 minutos.

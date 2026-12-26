@@ -45,5 +45,6 @@
 | 2026-12-26 | DC01 · Secure Boot | [Activación y actualización de certificados verificadas](fases/04-active-directory/evidencias/P11.md#secure-boot-y-certificados-actualizados). El estado pasó de InProgress a Updated tras reiniciar. |
 | 2026-12-26 | DC01 · Identidad | [OU, cuentas y pertenencias directas verificadas](fases/04-active-directory/evidencias/P12.md). Se ajustó la lista de cuentas esperadas del script de auditoría. |
 | 2026-12-26 | DC01 · Grupos | [GG_Recepcion anidado en DL_Contratos_Lectura y ámbitos verificados](fases/04-active-directory/evidencias/P12.md#anidamiento-y-ámbitos). Permisos NTFS pendientes. |
+| 2026-12-26 | FW01 · Red | [Instalación y cuatro interfaces estáticas](docs/red.md#primer-arranque). Para aislar FW01, apagar la VM. DC01 conserva su configuración previa. |
 
 Registrar cambios futuros con equipo, alcance, evidencia y procedimiento de reversión. No introducir secretos.

@@ -19,6 +19,27 @@ Usar cuatro redes internas de VirtualBox independientes. Cada interfaz del route
 
 Instalar en DC01 las rutas de retorno mediante 10.10.20.1 para usuarios y gestión, o configurar esa puerta de enlace interna cuando exista el router sin WAN. PC01 y MON01 usan la .1 de su segmento. DNS de PC01 y, tras instalar DNS, de DC01: 10.10.20.10.
 
+## FW01 · Instalación y comprobación local
+
+El 26/12/2026 instalé Ubuntu Server 26.04.1 LTS en VirtualBox con EFI, 2 vCPU, 2048 MB de RAM y un VDI de 30 GB. El perfil de VirtualBox indica Ubuntu 25.04. La ISO montada y el sistema en ejecución corresponden a 26.04.1.
+
+Configuré IPv4 manualmente en las cuatro redes internas, sin salida a Internet. Para la raíz elegí 20 GiB en ext4 sobre LVM. Quedaron unos 6,95 GiB libres en el grupo para ampliar el volumen si crecen los registros. El instalador reservó particiones separadas para /boot y /boot/efi.
+
+[Máquina virtual](../red/evidencias/49-fw01.webp) · [Interfaces del instalador](../red/evidencias/50-interfaces.png) · [Particionado](../red/evidencias/51-lvm.png)
+
+### Primer arranque
+
+`hostnamectl` mostró `fw01`, Ubuntu 26.04.1 LTS y el kernel `7.0.0-30-generic`. Transcripción de los campos relevantes de `ip -br a` e `ip route` para IPv4.
+
+| Interfaz | Estado | IPv4 | Ruta conectada |
+| --- | --- | --- | --- |
+| enp0s3 | UP | 10.10.10.1/24 | 10.10.10.0/24 |
+| enp0s8 | UP | 10.10.20.1/24 | 10.10.20.0/24 |
+| enp0s9 | UP | 10.10.30.1/24 | 10.10.30.0/24 |
+| enp0s10 | UP | 10.10.99.1/24 | 10.10.99.0/24 |
+
+Las cuatro rutas aparecen con `proto kernel scope link`. No aparece ruta por defecto. Falta contrastar las MAC de los adaptadores 2 a 4 con VirtualBox y probar el tráfico entre equipos. Antes de habilitar el reenvío hay que revisar el filtrado y el acceso de gestión.
+
 ## Pruebas que deben quedar registradas
 
 Aplicar denegación por defecto entre segmentos y permitir respuestas de conexiones autorizadas. Guardar origen, destino, servicio y registro de la decisión.

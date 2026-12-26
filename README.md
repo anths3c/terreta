@@ -24,7 +24,7 @@ En Terreta, un supermercado valenciano ficticio, Jesús necesita consultar contr
 
 ## Hoja de ruta
 
-1. Desplegar el [router virtual](docs/red.md) y comprobar el enrutamiento entre usuarios y servidores. Revisar SystemLog en DC01.
+1. Configurar el filtrado y el reenvío en [FW01](docs/red.md#primer-arranque) y comprobar el enrutamiento entre usuarios y servidores. Revisar SystemLog en DC01.
 2. Incorporar PC01 y recoger las pruebas de acceso.
 3. Integrar MON01, ejecutar el incidente controlado y comprobar la recuperación de los permisos originales.
 
