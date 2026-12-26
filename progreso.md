@@ -56,8 +56,10 @@
 
 - [x] [Copia puntual iniciada en F: con Windows Server Backup](fases/04-active-directory/evidencias/P11.md#inicio-de-la-copia-puntual).
 
+- [x] [Copia finalizada, catálogo revisado y disco 0 validado sin conversión](fases/04-active-directory/evidencias/P11.md#copia-y-validación-del-disco-0).
+
 ## Pendiente de ejecución o evidencia
-- [ ] Confirmar el resultado y verificar la copia de DC01 antes de evaluar la migración a UEFI.
+- [ ] Probar la recuperación de DC01 antes de cambiar el arranque.
 - [ ] [Repetir DFSREvent en DC01 tras la ventana de 24 horas](fases/04-active-directory/evidencias/P11.md#diagnóstico-general-de-dc01).
 - [ ] R08 · [Comprobar segmentos](docs/red.md) y [simular 802.1Q](red/packet-tracer/README.md).
 - [ ] R04 · [Descubrimiento desde PC01 e incorporación al dominio](docs/identidad.md).
