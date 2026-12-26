@@ -48,8 +48,10 @@
 
 - [x] [VDI de copias de 100 GB seleccionado en el puerto SATA 2 de DC01](fases/04-active-directory/evidencias/P11.md#disco-virtual-para-copias).
 
+- [x] [Windows detecta el disco 1 de 100 GB sin inicializar](fases/04-active-directory/evidencias/P11.md#detección-en-windows).
+
 ## Pendiente de ejecución o evidencia
-- [ ] [Comprobar por qué el disco de 100 GB no aparece en Administración de discos](fases/04-active-directory/evidencias/P11.md#detección-en-windows).
+- [ ] Inicializar el disco 1 y preparar el volumen de copias.
 - [ ] Preparar y verificar una copia completa de DC01 antes de evaluar la migración a UEFI.
 - [ ] [Repetir DFSREvent en DC01 tras la ventana de 24 horas](fases/04-active-directory/evidencias/P11.md#diagnóstico-general-de-dc01).
 - [ ] R08 · [Comprobar segmentos](docs/red.md) y [simular 802.1Q](red/packet-tracer/README.md).
