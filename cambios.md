@@ -39,5 +39,6 @@
 | 2026-12-26 | DC01 · Administración de discos | [Disco 1 de 100 GB detectado](fases/04-active-directory/evidencias/P11.md#detección-en-windows). Inicialización pendiente. |
 | 2026-12-26 | DC01 · Disco 1 | [Inicialización verificada](fases/04-active-directory/evidencias/P11.md#inicialización-del-disco-1). Volumen pendiente. |
 | 2026-12-26 | DC01 · Disco 1 | [Volumen F: preparado en NTFS](fases/04-active-directory/evidencias/P11.md#volumen-de-copias). Copia pendiente. |
+| 2026-12-26 | DC01 · Windows Server Backup | [Inicio de la copia en F:](fases/04-active-directory/evidencias/P11.md#inicio-de-la-copia-puntual). Pendiente resultado final. |
 
 Registrar cambios futuros con equipo, alcance, evidencia y procedimiento de reversión. No introducir secretos.
