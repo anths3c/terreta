@@ -9,7 +9,7 @@ Para cerrar la v1 se requiere evidencia de **todas** las filas. Los códigos ori
 | R02 | DC01 con instantánea, NAT retirado, TERRETA-LAB, 10.10.20.10/24 e inventario previo a la promoción | [Verificado](../fases/03-windows-server/evidencias/P09.md) |
 | R03 | Dominio ad.terreta.es y descubrimiento de DC01 por DNS SRV | [Verificado en DC01](../fases/04-active-directory/evidencias/P13.md) |
 | R04 | PC01 unido al dominio, inicio de sesión y canal seguro verificado | Pendiente |
-| R06 | Usuarios y grupos, Ana lee sin modificar y Leo queda fuera de ContratosLab en PC01 | Pendiente |
+| R06 | Usuarios y grupos, Jesús lee sin modificar y Marina queda fuera de ContratosLab en PC01 | Pendiente |
 | R07 | GPO de recepción comprobada por usuario con gpresult y acceso directo | Pendiente |
 | R08 | Cuatro redes internas con flujos permitidos y denegados, más simulación de VLAN y troncal en Packet Tracer | [Diseño](red.md) |
 | R11 | MON01 propio, dos agentes, regla probada con control negativo y un incidente investigado hasta la recuperación | [Preparación](../seguridad/README.md) |

@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 if ($env:COMPUTERNAME -ne 'DC01' -or (Get-ADDomain).DNSRoot -ne 'ad.terreta.es') { throw 'Dominio incorrecto' }
 $dir = 'C:\Terreta\Auditoria'
 New-Item $dir -ItemType Directory -Force | Out-Null
-$allowed = @('ana')
+$allowed = @('jesus.verdejo')
 $members = @(Get-ADGroupMember -Identity GG_Recepcion -Recursive)
 $events = foreach ($member in $members) {
     $status = if ($member.objectClass -eq 'user' -and $allowed -contains $member.SamAccountName) { 'allowed_member' } else { 'unexpected_member' }

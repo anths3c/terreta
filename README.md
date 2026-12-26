@@ -6,15 +6,17 @@
 
 [Instalación y pruebas](fases/03-windows-server/evidencias/P09.md) · [Incidencia de virtualización resuelta](incidencias/README.md) · [Estado de la v1](progreso.md)
 
+[Las cuentas y sus grupos departamentales están verificados en DC01](fases/04-active-directory/evidencias/P12.md).
+
 ## Qué debe demostrar la v1
 
-En Terreta, un supermercado valenciano ficticio, Ana necesita consultar contratos desde recepción. Leo, de otro departamento, debe quedar fuera. El piloto termina cuando ambos resultados se pueden reproducir y el equipo de IT ha investigado una desviación de permisos con su propio Wazuh.
+En Terreta, un supermercado valenciano ficticio, Jesús necesita consultar contratos desde recepción. Marina, de otro departamento, debe quedar fuera. El piloto termina cuando ambos resultados se pueden reproducir y el equipo de IT ha investigado una desviación de permisos con su propio Wazuh.
 
 | Entrega | Estado | Prueba decisiva |
 | --- | --- | --- |
 | [DC01 y red](fases/03-windows-server/evidencias/P09.md) | Verificado | Instantánea, aislamiento, IP fija e inventario previo a AD DS |
 | [Dominio y DNS](docs/identidad.md) | En curso | PC01 encuentra DC01 por DNS e inicia sesión en el dominio |
-| [Permisos y GPO](docs/identidad.md) | Pendiente | Ana lee sin modificar, Leo recibe acceso denegado y la GPO se aplica solo a recepción |
+| [Permisos y GPO](docs/identidad.md) | Pendiente | Jesús lee sin modificar, Marina recibe acceso denegado y la GPO se aplica solo a recepción |
 | [Segmentación](docs/red.md) | Diseño | Cuatro redes internas y una simulación 802.1Q independiente |
 | [MON01](seguridad/README.md) | Configuración preparada | Alerta propia, investigación cerrada y panel e informe con la marca de Terreta |
 
@@ -22,8 +24,8 @@ En Terreta, un supermercado valenciano ficticio, Ana necesita consultar contrato
 
 ## Hoja de ruta
 
-1. Revisar Windows RE y los servicios del dominio. Repetir DFSREvent tras la [recuperación observada en DC01](fases/04-active-directory/evidencias/P11.md#recuperación-de-dfsr). Comprobar el enrutamiento entre usuarios y servidores.
-2. Desplegar el dominio, incorporar PC01 y recoger las pruebas de acceso.
+1. Crear DL_Contratos_Lectura y anidar GG_Recepcion. Revisar SystemLog y comprobar el enrutamiento entre usuarios y servidores.
+2. Incorporar PC01 y recoger las pruebas de acceso.
 3. Integrar MON01, ejecutar el incidente controlado y comprobar la recuperación de los permisos originales.
 
 **Ampliaciones** · FS01, DC02, DHCP, cajas, logística, segunda sede, VPN, Entra ID y etiquetado 802.1Q en VirtualBox quedan fuera del cierre inicial.

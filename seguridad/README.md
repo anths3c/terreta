@@ -15,21 +15,21 @@ En MON01 (10.10.99.10) instalar un Wazuh propio con gestor, indexador y dashboar
 
 ## Regla 110901 · Miembro inesperado de GG_Recepcion
 
-La [política del piloto](../docs/identidad.md) permite solo a ana. La comprobación se ejecuta bajo demanda y detecta el estado observado, sin atribuir el cambio a una persona.
+La [política del piloto](../docs/identidad.md) permite solo a jesus.verdejo. La comprobación se ejecuta bajo demanda y detecta el estado observado, sin atribuir el cambio a una persona.
 
 1. En DC01 crear el directorio y el archivo de registro ejecutando [revisar-grupo.ps1](revisar-grupo.ps1) con el módulo ActiveDirectory. Integrar [agente-dc01.xml](agente-dc01.xml) dentro de ossec_config del agente. Reiniciar WazuhSvc y confirmar lectura del archivo.
 2. En MON01 verificar que el ID esté libre. Copiar [terreta_rules.xml](terreta_rules.xml) a `/var/ossec/etc/rules/`. Validar con `/var/ossec/bin/wazuh-analysisd -t`. En `/var/ossec/bin/wazuh-logtest` enviar por separado estas **entradas sintéticas**:
 
 ```json
-{"terreta_event":"allowed_member","group_name":"GG_Recepcion","account":"ana"}
-{"terreta_event":"unexpected_member","group_name":"GG_Recepcion","account":"leo"}
+{"terreta_event":"allowed_member","group_name":"GG_Recepcion","account":"jesus.verdejo"}
+{"terreta_event":"unexpected_member","group_name":"GG_Recepcion","account":"marina.sierra"}
 ```
 
 Solo la segunda debe disparar 110901. Tras validar, reiniciar wazuh-manager. Si falla, retirar el archivo añadido y restaurar el servicio. [Referencia de reglas](https://documentation.wazuh.com/current/user-manual/ruleset/rules/custom.html).
 
 ## Ejercicio pendiente · Acceso fuera de perfil
 
-- Confirmar que Leo no pertenece al grupo y que la carpeta le deniega acceso. Ejecutar el script y registrar la hora UTC. Verificar que se auditan cambios correctos en grupos de seguridad.
-- Con una cuenta de laboratorio autorizada, añadir temporalmente a leo al grupo global GG_Recepcion. Repetir el script. Buscar `rule.id:110901 AND agent.name:DC01`. Contrastar el miembro y la hora con el evento de seguridad 4728 de DC01. Un inicio de sesión nuevo en PC01 permite comprobar la lectura efectiva. Distinguir acceso posible de lectura observada.
-- Incluso si falla la alerta, retirar de inmediato la pertenencia añadida. Revisar el evento 4729, cerrar la sesión de Leo, volver a entrar y repetir ambas pruebas de permisos y el script. Conservar evidencia positiva de la restauración.
+- Confirmar que Marina no pertenece al grupo y que la carpeta le deniega acceso. Ejecutar el script y registrar la hora UTC. Verificar que se auditan cambios correctos en grupos de seguridad.
+- Con una cuenta de laboratorio autorizada, añadir temporalmente a marina.sierra al grupo global GG_Recepcion. Repetir el script. Buscar `rule.id:110901 AND agent.name:DC01`. Contrastar el miembro y la hora con el evento de seguridad 4728 de DC01. Un inicio de sesión nuevo en PC01 permite comprobar la lectura efectiva. Distinguir acceso posible de lectura observada.
+- Incluso si falla la alerta, retirar de inmediato la pertenencia añadida. Revisar el evento 4729, cerrar la sesión de Marina, volver a entrar y repetir ambas pruebas de permisos y el script. Conservar evidencia positiva de la restauración.
 - Abrir un registro en [incidencias](../incidencias/README.md) solo con resultados reales. Incluir cronología UTC, ID de alerta, eventos correlacionados, actor si consta, alcance, acción correctiva, resultado y limitaciones. Clasificar como ejercicio controlado. Si falta telemetría, documentar la brecha sin dar por cerrado el criterio.

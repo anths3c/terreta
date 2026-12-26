@@ -62,13 +62,15 @@
 
 - [x] [Secure Boot activo y actualización de certificados confirmada tras reiniciar](fases/04-active-directory/evidencias/P11.md#secure-boot-y-certificados-actualizados).
 
+- [x] [Windows RE habilitado y DFSREvent sin errores en la nueva consulta](fases/04-active-directory/evidencias/P11.md#secure-boot-y-certificados-actualizados).
+- [x] [OU, usuarios y pertenencias directas comprobadas](fases/04-active-directory/evidencias/P12.md).
+
 ## Pendiente de ejecución o evidencia
-- [ ] Revisar Windows RE y los servicios del dominio.
+- [ ] Repetir SystemLog después de la ventana de 60 minutos.
 - [ ] Probar la recuperación de DC01 en un entorno aislado.
-- [ ] [Repetir DFSREvent en DC01 tras la ventana de 24 horas](fases/04-active-directory/evidencias/P11.md#diagnóstico-general-de-dc01).
 - [ ] R08 · [Comprobar segmentos](docs/red.md) y [simular 802.1Q](red/packet-tracer/README.md).
 - [ ] R04 · [Descubrimiento desde PC01 e incorporación al dominio](docs/identidad.md).
-- [ ] R06–R07 · [Comparar permisos y GPO de Ana y Leo](docs/identidad.md).
+- [ ] R06–R07 · [Comparar permisos y GPO de Jesús y Marina](docs/identidad.md).
 - [ ] R11 · [Verificar MON01 y documentar un incidente](seguridad/README.md).
 - [ ] R13 · [Validar identidad visual y PDF](seguridad/README.md).
 
@@ -97,7 +99,7 @@ El [mapa de prácticas](practicas.md) incluye ampliaciones. El estado del piloto
 
 ## Active Directory, DNS y DHCP
 - [x] [P11 · Primer dominio de Terreta](fases/04-active-directory/evidencias/P11.md)
-- [ ] [P12 · Usuarios, OU y grupos](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p12.md)
+- [ ] [P12 · Anidar GG_Recepcion en DL_Contratos_Lectura](fases/04-active-directory/evidencias/P12.md)
 - [x] [P13 · Localización de dominio](fases/04-active-directory/evidencias/P13.md)
 - [ ] [P14 · Ámbito DHCP de oficina](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p14.md)
 
