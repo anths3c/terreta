@@ -65,6 +65,8 @@
 - [x] [Windows RE habilitado y DFSREvent sin errores en la nueva consulta](fases/04-active-directory/evidencias/P11.md#secure-boot-y-certificados-actualizados).
 - [x] [OU, usuarios y pertenencias directas comprobadas](fases/04-active-directory/evidencias/P12.md).
 
+- [x] [P12 · Tres grupos de seguridad, ámbitos y anidamiento comprobados](fases/04-active-directory/evidencias/P12.md#anidamiento-y-ámbitos).
+
 ## Pendiente de ejecución o evidencia
 - [ ] Repetir SystemLog después de la ventana de 60 minutos.
 - [ ] Probar la recuperación de DC01 en un entorno aislado.
@@ -99,7 +101,7 @@ El [mapa de prácticas](practicas.md) incluye ampliaciones. El estado del piloto
 
 ## Active Directory, DNS y DHCP
 - [x] [P11 · Primer dominio de Terreta](fases/04-active-directory/evidencias/P11.md)
-- [ ] [P12 · Anidar GG_Recepcion en DL_Contratos_Lectura](fases/04-active-directory/evidencias/P12.md)
+- [x] [P12 · Usuarios, OU y grupos](fases/04-active-directory/evidencias/P12.md)
 - [x] [P13 · Localización de dominio](fases/04-active-directory/evidencias/P13.md)
 - [ ] [P14 · Ámbito DHCP de oficina](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p14.md)
 

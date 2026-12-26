@@ -6,7 +6,7 @@
 
 [Instalación y pruebas](fases/03-windows-server/evidencias/P09.md) · [Incidencia de virtualización resuelta](incidencias/README.md) · [Estado de la v1](progreso.md)
 
-[Las cuentas y sus grupos departamentales están verificados en DC01](fases/04-active-directory/evidencias/P12.md).
+[Jesús pertenece a DL_Contratos_Lectura a través de GG_Recepcion](fases/04-active-directory/evidencias/P12.md#anidamiento-y-ámbitos). La lectura efectiva se comprobará en PC01.
 
 ## Qué debe demostrar la v1
 
@@ -24,7 +24,7 @@ En Terreta, un supermercado valenciano ficticio, Jesús necesita consultar contr
 
 ## Hoja de ruta
 
-1. Crear DL_Contratos_Lectura y anidar GG_Recepcion. Revisar SystemLog y comprobar el enrutamiento entre usuarios y servidores.
+1. Desplegar el [router virtual](docs/red.md) y comprobar el enrutamiento entre usuarios y servidores. Revisar SystemLog en DC01.
 2. Incorporar PC01 y recoger las pruebas de acceso.
 3. Integrar MON01, ejecutar el incidente controlado y comprobar la recuperación de los permisos originales.
 

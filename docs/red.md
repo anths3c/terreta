@@ -4,7 +4,7 @@
 
 ## 1. Aislar el servidor
 
-La última lectura de DC01 fue 10.0.2.15 con salida por 10.0.2.2. Tras verificar la instantánea, reemplazar NAT por **Red interna** con nombre exacto TERRETA-LAB. DC01 empieza en 10.10.20.10/24 sin puerta de enlace. Este mismo segmento se conserva como red de servidores.
+[DC01](../fases/03-windows-server/evidencias/P09.md) pasó de NAT a la red interna TERRETA-LAB con 10.10.20.10/24 y sin puerta de enlace inicial. Este segmento se conserva como red de servidores.
 
 ## 2. Conectar los segmentos
 
