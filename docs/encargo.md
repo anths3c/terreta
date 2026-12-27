@@ -33,8 +33,8 @@ El departamento de IT debe definir e implantar una solución centralizada, con W
 
 ## Alcance
 
-- **v1** · DC01, PC01, una GPO, carpeta NTFS, cuatro segmentos y MON01 con Wazuh propio, identidad visual, regla e incidente documentado.
-- **Ampliaciones** · FS01 y SMB, DC02, DHCP, conectividad entre sedes, Entra ID, TPV y etiquetas VLAN en VirtualBox.
+- **v1** · DC01, PC01, una GPO, carpeta NTFS, DHCP con retransmisión, cuatro segmentos, salida centralizada por FW01 y MON01 con Wazuh propio, identidad visual, regla e incidente documentado. Evaluar el triaje local asistido y grabar la demostración final.
+- **Ampliaciones** · FS01 y SMB, DC02, conectividad entre sedes, Entra ID, TPV y etiquetas VLAN en VirtualBox.
 - **Excluido:** red de producción, TPV bancarios reales, pagos, clientes reales, contratación de licencias o servicios, migración de datos reales.
 
 ## Condiciones de ejecución

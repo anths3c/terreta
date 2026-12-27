@@ -1,27 +1,30 @@
 <p align="center"><img src="assets/terreta.png" width="210" alt="Terreta"></p>
 
-# Caso ficticio · Modernización de una tienda de Terreta
+# Terreta · Sistemas y seguridad de un supermercado
 
-Terreta, una cadena valenciana de supermercados, me ha pedido que modernice una tienda piloto. Jesús, de Recepción, debe poder leer los contratos sin modificarlos. Marina, de Administración, debe quedar fuera de esa carpeta.
+En este laboratorio doméstico he montado la red de una tienda ficticia con tres máquinas virtuales. Un PC con Windows 11 recibe su dirección de un servidor situado en otra red, encuentra el dominio e inicia sesión con una cuenta corporativa. Un firewall Ubuntu controla qué conexiones pueden cruzar entre ambas redes.
 
-**Si alguien añade a Marina al grupo de Recepción por error, ¿cómo se enterará el equipo de IT?**
+**Qué demuestra el proyecto** · Administración de Windows y Linux, diagnóstico de fallos de red y delegación de permisos. Por ejemplo, he comprobado que Soporte IT puede dar de alta una cuenta de equipo en su unidad organizativa después de retirar la cuota general del dominio.
 
-El plan es que Wazuh avise al recibir el evento de alta de DC01 y que IT compruebe si el cambio estaba autorizado. Las alertas aún están pendientes de prueba en MON01.
+**Tecnologías en uso** · Windows Server 2025 · Active Directory · PowerShell · Ubuntu Server · nftables · DNS · DHCP · VirtualBox  
+**En preparación** · Wazuh para detectar cambios de grupo y Cisco Packet Tracer para simular VLAN y enlaces troncales.
 
-## Quién pertenece al grupo de lectura
+[Ver la concesión DHCP](fases/04-active-directory/evidencias/P14.md) · [Ver la prueba de permisos](fases/04-active-directory/evidencias/PC01.md) · [Guion del vídeo de cierre](docs/demo.md)
 
-La consulta directa muestra que `DL_Contratos_Lectura` contiene a `GG_Recepcion`. Al repetirla con `-Recursive`, solo aparece Jesús Verdejo Rubio.
+## El caso de la tienda
 
-![PowerShell muestra a GG_Recepcion como miembro directo y a Jesús como único usuario de la consulta recursiva](fases/04-active-directory/evidencias/47-anidamiento.webp)
+Jesús trabaja en Recepción y necesita consultar contratos sin modificarlos. Marina trabaja en Administración y debe quedar fuera de esa carpeta. ¿Qué pasa si alguien añade a Marina al grupo de Recepción por error?
 
-[Ver las cuentas y los grupos en Active Directory](fases/04-active-directory/evidencias/P12.md). La prueba de acceso a los archivos queda pendiente en PC01.
+Ya comprobé el [anidamiento de los grupos](fases/04-active-directory/evidencias/P12.md#anidamiento-y-ámbitos). Falta probar el acceso al archivo con ambas cuentas. Después reproduciré el alta por error, investigaré la alerta de Wazuh y comprobaré que Marina pierde el acceso al retirar la pertenencia.
 
-## Cómo he planteado el piloto
+## Estado del piloto
 
-1. **Centralizar las altas y bajas.** Crear una cuenta por persona en Active Directory y agruparlas por departamento. Así, cuando alguien cambia de puesto, IT puede revisar sus grupos en un solo sitio.
-2. **Separar las redes de la tienda.** Colocar un firewall entre los puestos, los servidores, los invitados y la red de gestión. El puesto de Recepción necesita consultar el dominio. Un visitante debe quedar aislado de los sistemas internos.
-3. **Probar el acceso en el mismo ordenador.** Unir PC01 al dominio y aplicar una directiva de grupo (GPO) que muestre el acceso directo solo a Recepción. Probar también la ruta de la carpeta con ambas cuentas para comprobar que los permisos NTFS protegen los archivos aunque alguien conozca la ruta.
-4. **Detectar y corregir el alta.** En una prueba controlada, añadir a Marina a Recepción. La [regla 110902](seguridad/README.md#regla-110902) debe avisar al recibir el evento 4728. Al ejecutar el script, la regla 110901 señala a los miembros que quedan fuera de la lista autorizada. Retirar a Marina y verificar que vuelve a quedar sin acceso.
+| Área | Resultado observado | Próxima comprobación |
+| --- | --- | --- |
+| [Red y firewall](docs/red.md) | Cuatro redes internas. FW01 permite el tráfico de dominio de PC01 y retransmite DHCP. | Aislamiento de invitados, salida controlada a Internet y simulación 802.1Q. |
+| [Dominio y DNS](fases/04-active-directory/evidencias/PC01.md) | PC01 localizó DC01 e inició sesión en el dominio. El objeto está en Equipos. | Comprobar el canal seguro por separado. |
+| [Permisos](docs/identidad.md) | Soporte IT creó una cuenta de equipo de prueba con la cuota general a cero. | Probar lectura, escritura y acceso directo por usuario. |
+| [Detección](seguridad/README.md) | Reglas preparadas para el cambio de grupo y la revisión de miembros. | Desplegar MON01, probar las reglas y grabar la investigación. |
 
 ## Las cuatro redes de la tienda
 
@@ -32,23 +35,11 @@ flowchart TB
     F --- S["Servidores · 10.10.20.0/24"]
     F --- G["Gestión · 10.10.99.0/24"]
     U --- P["PC01 · Recepción"]
-    S --- D["DC01 · Dominio y DNS"]
-    G --- M["MON01 · Wazuh"]
+    S --- D["DC01 · Dominio, DNS y DHCP"]
+    G -.- M["MON01 · Wazuh previsto"]
 ```
 
-Las líneas representan conexiones previstas en el diseño. FW01 decide qué tráfico puede cruzar de una red a otra. PC01 y MON01 están pendientes de despliegue.
-
-## Estado de la primera entrega
-
-| Trabajo | Resultado comprobado | Qué falta |
-| --- | --- | --- |
-| [DC01](fases/03-windows-server/evidencias/P09.md) · [Dominio](fases/04-active-directory/evidencias/P11.md) y [DNS](fases/04-active-directory/evidencias/P13.md) | Windows Server 2025 funciona como controlador de `ad.terreta.es`. El DNS local permite localizar el controlador. | Localizar el controlador desde PC01 e iniciar sesión. |
-| [Usuarios y grupos](fases/04-active-directory/evidencias/P12.md) | Cuentas y grupos verificados. Jesús pertenece al grupo de lectura a través de Recepción. Marina pertenece a Administración. | Aplicar los permisos a la carpeta y probar ambas cuentas. |
-| [FW01 y segmentación](docs/red.md#filtrado-inicial-de-fw01) | Ubuntu instalado, cuatro interfaces verificadas, reglas de nftables cargadas y reenvío IPv4 activado. | Comprobar la persistencia tras reiniciar, autorizar los servicios del dominio y probar tráfico permitido y bloqueado. |
-| [PC01 y permisos](docs/identidad.md) | Diseño definido. | Unir el puesto al dominio, aplicar la GPO y verificar lectura, escritura y denegación. |
-| [MON01 y alerta de Wazuh](seguridad/README.md) | Reglas preparadas para el alta (4728) y la revisión bajo demanda. | Desplegar Wazuh, probar ambas reglas y documentar la investigación y la recuperación. |
-
-**Siguiente paso.** Arrancar FW01 y comprobar que conserva las cuatro IP, las reglas y el reenvío IPv4. Después configurar la puerta de enlace de DC01 y probar la comunicación desde la red de usuarios.
+Cada segmento es una red interna de VirtualBox. Solo FW01 tiene un quinto adaptador NAT. La línea discontinua indica el servidor pendiente de despliegue.
 
 ## Documentación
 

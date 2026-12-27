@@ -3,8 +3,8 @@
 [Arquitectura](arquitectura.md) · [Preparar DC01](../scripts/README.md) · [Simulación](../red/packet-tracer/README.md)
 
 **Qué hice** · Conecté FW01 a cuatro redes internas de VirtualBox y configuré nftables.  
-**Resultado** · Las interfaces están activas, las políticas están cargadas y el reenvío IPv4 devolvió 1.  
-**Qué falta** · Comprobar la persistencia, definir las excepciones del dominio y probar los flujos entre equipos.
+**Resultado** · PC01 recibe su reserva por DHCP y accede al dominio a través del firewall.  
+**Qué falta** · Validar invitados, la salida de los clientes y la simulación 802.1Q.
 
 ## 1. Aislar el servidor
 
@@ -21,7 +21,7 @@ Usar cuatro redes internas de VirtualBox independientes. Cada interfaz del route
 | TERRETA-INVITADOS | 10.10.30.0/24 | 10.10.30.1 | Prueba · .50 | 30 |
 | TERRETA-GESTION | 10.10.99.0/24 | 10.10.99.1 | MON01 · .10, consola · .20 | 99 |
 
-Instalar en DC01 las rutas de retorno mediante 10.10.20.1 para usuarios y gestión, o configurar esa puerta de enlace interna cuando exista el router sin WAN. PC01 y MON01 usan la .1 de su segmento. DNS de PC01 y, tras instalar DNS, de DC01: 10.10.20.10.
+DC01 usa 10.10.20.1 como puerta de enlace. PC01 recibe 10.10.10.1 como puerta de enlace y 10.10.20.10 como DNS.
 
 ## FW01 · Instalación y comprobación local
 
@@ -72,7 +72,27 @@ systemctl status nftables
 sudo nft list ruleset
 ```
 
-La validación terminó sin errores. El servicio figura como `enabled`, `active (exited)` y `0/SUCCESS`. El listado del kernel confirma las tres políticas. Después apliqué `sudo sysctl -p /etc/sysctl.d/99-terreta.conf` y obtuve `net.ipv4.ip_forward = 1`. La política de forward sigue bloqueando las conexiones nuevas entre segmentos. Queda comprobar la persistencia tras reiniciar y probar los flujos entre equipos.
+La validación terminó sin errores. El servicio figura como `enabled`, `active (exited)` y `0/SUCCESS`. El listado del kernel confirma las tres políticas. Después apliqué `sudo sysctl -p /etc/sysctl.d/99-terreta.conf` y obtuve `net.ipv4.ip_forward = 1`. En ese momento forward bloqueaba todas las conexiones nuevas entre segmentos.
+
+## Tráfico entre usuarios y servidores
+
+El 27/12 comprobé que el reenvío IPv4 seguía activo tras reiniciar. FW01 pudo hacer ping a DC01. En sentido inverso, un contador temporal registró los descartes de las solicitudes de eco de DC01 a FW01. Es una prueba de input, no de tránsito entre redes.
+
+Añadí excepciones a las políticas iniciales. El acceso a los servicios del dominio de la tabla inferior se limita a PC01 (10.10.10.30) hacia DC01 (10.10.20.10).
+
+| Cadena | Flujo UDP | Motivo |
+| --- | --- | --- |
+| input | enp0s3 · 68 → 67 | Solicitudes de clientes al agente DHCP |
+| input | enp0s8 · DC01 · 67 → 67 | Respuestas al agente |
+| forward | Usuarios → DC01 · 68 → 67 | Renovación directa con el servidor |
+
+![Reglas activas de nftables en FW01](../red/evidencias/54-flujos.png)
+
+La captura recoge las reglas antes de la prueba. Los contadores a cero no demuestran tráfico. La [concesión en PC01](../fases/04-active-directory/evidencias/P14.md) y la [sesión de dominio](../fases/04-active-directory/evidencias/PC01.md) documentan el resultado final.
+
+## Salida de FW01
+
+Añadí un quinto adaptador NAT de VirtualBox a FW01. enp0s16 obtuvo 10.0.6.15/24 por DHCP y puerta de enlace 10.0.6.2. Desde FW01 respondieron 1.1.1.1 y google.com. La interfaz usaba una configuración generada en /run. Falta validar su persistencia y limitar la salida de los segmentos internos antes de habilitar traducción de direcciones para clientes.
 
 ## Pruebas que deben quedar registradas
 
@@ -86,6 +106,6 @@ Aplicar denegación por defecto entre segmentos y permitir respuestas de conexio
 | PC01 → panel | Denegar | Comparar con acceso válido de gestión |
 | Invitados → resto | Denegar | Confirmar enlace a su .1 y buscar descartes al intentar DNS de DC01 y HTTPS de MON01 |
 
-Una prueba fallida aislada no acredita filtrado. Verificar el servicio desde un origen permitido. No hay acceso a la LAN doméstica. Preparar paquetes y actualizaciones antes del aislamiento o transferirlos por medios sin conexión.
+Una prueba fallida aislada no acredita filtrado. Verificar el servicio desde un origen permitido. Queda pendiente comprobar el bloqueo hacia la LAN doméstica antes de habilitar la salida de los puestos.
 
 [Puertos de Active Directory](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/config-firewall-for-ad-domains-and-trusts) · [Arquitectura Wazuh](https://documentation.wazuh.com/current/getting-started/architecture.html)

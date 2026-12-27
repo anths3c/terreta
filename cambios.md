@@ -47,5 +47,7 @@
 | 2026-12-26 | DC01 · Grupos | [GG_Recepcion anidado en DL_Contratos_Lectura y ámbitos verificados](fases/04-active-directory/evidencias/P12.md#anidamiento-y-ámbitos). Permisos NTFS pendientes. |
 | 2026-12-26 | FW01 · Red | [Instalación y cuatro interfaces estáticas](docs/red.md#primer-arranque). Para aislar FW01, apagar la VM. DC01 conserva su configuración previa. |
 | 2026-12-26 | FW01 · Firewall | [Correspondencia de interfaces y políticas iniciales](docs/red.md#filtrado-inicial-de-fw01). Para revertir, aislar la VM, verificar la copia previa y restaurarla desde consola con el reenvío desactivado. |
+| 2026-12-27 | FW01 y DC01 | [DHCP, rutas y filtrado](docs/red.md#tráfico-entre-usuarios-y-servidores). Para aislar la salida, desconectar el adaptador NAT. Para retirar el servicio de prueba, desactivar el ámbito y detener el agente desde consola. |
+| 2026-12-27 | PC01 y AD | [Unión, traslado y cuota de 10 a 0](fases/04-active-directory/evidencias/PC01.md). Si se revierte la política, restaurar el valor registrado y revisar la delegación por separado. |
 
 Registrar cambios futuros con equipo, alcance, evidencia y procedimiento de reversión. No introducir secretos.

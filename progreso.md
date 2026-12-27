@@ -72,12 +72,20 @@
 
 - [x] FW01 · [Reenvío IPv4 activado](docs/red.md#filtrado-inicial-de-fw01).
 
+## 27/12/2026
+
+- [x] [FW01 · Reenvío tras reinicio, reglas de dominio y salida propia](docs/red.md#tráfico-entre-usuarios-y-servidores).
+- [x] R05 · [Reserva y concesión a través del agente DHCP](fases/04-active-directory/evidencias/P14.md).
+- [x] [PC01 en Equipos y prueba de creación con cuota cero](fases/04-active-directory/evidencias/PC01.md).
+
 ## Pendiente de ejecución o evidencia
-- [ ] FW01 · Comprobar tras reiniciar las reglas y el valor efectivo del reenvío IPv4.
+- [ ] Confirmar retirada de PC-PRUEBA. Continuar con la carpeta de contratos y la GPO de Recepción.
+- [ ] Validar la persistencia del agente y la WAN, restringir y probar la salida de clientes.
+- [ ] Evaluar el triaje asistido y [grabar el vídeo](docs/demo.md).
 - [ ] Repetir SystemLog después de la ventana de 60 minutos.
 - [ ] Probar la recuperación de DC01 en un entorno aislado.
 - [ ] R08 · [Comprobar segmentos](docs/red.md) y [simular 802.1Q](red/packet-tracer/README.md).
-- [ ] R04 · [Descubrimiento desde PC01 e incorporación al dominio](docs/identidad.md).
+- [ ] R04 · [Comprobar el canal seguro de PC01](docs/identidad.md).
 - [ ] R06–R07 · [Comparar permisos y GPO de Jesús y Marina](docs/identidad.md).
 - [ ] R11 · [Verificar MON01 y documentar un incidente](seguridad/README.md).
 - [ ] R13 · [Validar identidad visual y PDF](seguridad/README.md).
@@ -109,7 +117,7 @@ El [mapa de prácticas](practicas.md) incluye ampliaciones. El estado del piloto
 - [x] [P11 · Primer dominio de Terreta](fases/04-active-directory/evidencias/P11.md)
 - [x] [P12 · Usuarios, OU y grupos](fases/04-active-directory/evidencias/P12.md)
 - [x] [P13 · Localización de dominio](fases/04-active-directory/evidencias/P13.md)
-- [ ] [P14 · Ámbito DHCP de oficina](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p14.md)
+- [x] [P14 · Ámbito DHCP de oficina](fases/04-active-directory/evidencias/P14.md)
 
 ## Archivos, permisos y GPO
 - [ ] [P15 · Permisos efectivos](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p15.md)

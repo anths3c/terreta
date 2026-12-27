@@ -11,7 +11,7 @@ Resolve-DnsName -Type SRV _ldap._tcp.dc._msdcs.ad.terreta.es
 nltest /dsgetdc:ad.terreta.es
 ```
 
-Guardar el destino SRV y el controlador localizado. Unir PC01 al dominio, reiniciar y validar con `Test-ComputerSecureChannel` y `whoami` en la sesión de dominio.
+[PC01 ya está unido al dominio y ubicado en Equipos](../fases/04-active-directory/evidencias/PC01.md). Se comprobó la sesión con `whoami`. Falta ejecutar `Test-ComputerSecureChannel` en PowerShell elevado de PC01.
 
 ## Una política y dos perfiles
 

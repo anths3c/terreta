@@ -30,3 +30,27 @@ Para una VM nueva de Windows Server que vaya a usar arranque seguro, conviene co
 El piloto no exigía UEFI. El aviso apareció al revisar el registro del sistema de DC01. Tras comprobar el modo de arranque, preparé una copia de seguridad, validé el disco con MBR2GPT y lo convertí de MBR a GPT. Después cambié el firmware virtual a UEFI, activé Secure Boot y revisé el estado de los certificados tras reiniciar.
 
 [Evento original](../fases/04-active-directory/evidencias/P11.md#evento-1801-en-sistema) · [Copia y validación](../fases/04-active-directory/evidencias/P11.md#copia-y-validación-del-disco-0) · [Conversión](../fases/04-active-directory/evidencias/P11.md#conversión-a-gpt-y-arranque-uefi) · [Comprobaciones finales](../fases/04-active-directory/evidencias/P11.md#secure-boot-y-certificados-actualizados)
+
+
+## INC-003
+
+**Síntoma** · El agente DHCP de FW01 se reiniciaba con 203/EXEC.  
+**Causa** · La ruta del ejecutable en la unidad tenía una errata.  
+**Resultado** · La comprobación de sintaxis terminó correctamente y el agente quedó activo.
+
+El 27/12/2026 comparé la ruta del registro con la salida de `command -v dnsmasq`. El fallo se producía antes de leer la configuración del agente.
+
+```bash
+systemctl status terreta-dhcp-relay --no-pager -l
+sudo journalctl -u terreta-dhcp-relay -n 20 --no-pager
+command -v dnsmasq
+```
+
+Corregí las rutas en /etc/systemd/system/terreta-dhcp-relay.service.
+
+```ini
+ExecStartPre=/usr/sbin/dnsmasq --test -C /etc/dnsmasq-terreta.conf
+ExecStart=/usr/sbin/dnsmasq -k -C /etc/dnsmasq-terreta.conf
+```
+
+Tras recargar las unidades con `sudo systemctl daemon-reload` y ejecutar `sudo systemctl enable --now terreta-dhcp-relay.service`, comprobé el proceso y después la [concesión desde PC01](../fases/04-active-directory/evidencias/P14.md). El estado activo por sí solo no habría demostrado la entrega de la IP.
