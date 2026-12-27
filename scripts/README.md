@@ -1,8 +1,8 @@
 # DC01 · Antes de instalar AD DS
 
-[Registro parcial](../fases/03-windows-server/evidencias/P09.md) · [Plan de red](../docs/red.md)
+[Evidencia manual de R02](../fases/03-windows-server/evidencias/P09.md) · [Plan de red](../docs/red.md)
 
-Scripts para Windows PowerShell, pendientes de ejecución en el equipo. Descargar la carpeta completa o abrir ambos archivos en el repositorio. Usar la consola local para conservar el acceso tras retirar NAT.
+**No usados para R02.** La preparación y la verificación se hicieron manualmente. Estos scripts ilustran el proceso inicial en una máquina nueva. No ejecutar sobre el controlador de dominio ya promovido.
 
 ## 1. Anfitrión Windows con VirtualBox
 
@@ -25,7 +25,7 @@ Arrancar desde VirtualBox. Verificar que la única interfaz de la VM está en TE
 
 Sin parámetros solo guarda el inventario y la configuración previa. El CSV incluye roles y características instaladas aunque no haya roles de servidor. Con ambos parámetros también configura 10.10.20.10/24, restablece los DNS de la interfaz y comprueba que no hay puerta de enlace. La VM no puede verificar el nombre de la red de VirtualBox. El DNS local se configura con el servicio DNS. No se instala ningún rol.
 
-Guardar `roles-antes.csv` y `red-interna.txt` de la carpeta fechada en `C:\Terreta\Evidencias`. Revisar antes de publicar y omitir rutas personales, MAC y DNS externos. No dar R02 por cerrado hasta revisar las capturas y el CSV.
+Guardar `roles-antes.csv` y `red-interna.txt` de la carpeta fechada en `C:\Terreta\Evidencias`. Revisar antes de publicar y omitir rutas personales, MAC y DNS externos. Omitir también cuentas personales y nombres de sesión. El CSV solo corresponde al procedimiento automatizado alternativo.
 
 ## Recuperación
 

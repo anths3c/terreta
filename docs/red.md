@@ -29,7 +29,7 @@ El 26/12/2026 instalé Ubuntu Server 26.04.1 LTS en VirtualBox con EFI, 2 vCPU, 
 
 Configuré IPv4 manualmente en las cuatro redes internas, sin salida a Internet. Para la raíz elegí 20 GiB en ext4 sobre LVM. Quedaron unos 6,95 GiB libres en el grupo para ampliar el volumen si crecen los registros. El instalador reservó particiones separadas para /boot y /boot/efi.
 
-[Máquina virtual](../red/evidencias/49-fw01.webp) · [Interfaces del instalador](../red/evidencias/50-interfaces.png) · [Particionado](../red/evidencias/51-lvm.png)
+[Máquina virtual](../red/evidencias/49-fw01.webp) · [Particionado](../red/evidencias/51-lvm.png)
 
 ### Primer arranque
 
@@ -46,14 +46,14 @@ Las cuatro rutas aparecen con `proto kernel scope link`. No aparece ruta por def
 
 ## Filtrado inicial de FW01
 
-El 26/12/2026 cotejé las MAC de [VirtualBox](../red/evidencias/52-adaptadores.webp) con [ip -br link y las reglas activas](../red/evidencias/53-nftables.png). Así identifiqué la interfaz de gestión antes de limitar SSH.
+El 26/12/2026 contrasté los adaptadores de VirtualBox con ip -br link e identifiqué la interfaz de gestión antes de limitar SSH.
 
-| Adaptador | MAC | Interfaz | Red |
-| --- | --- | --- | --- |
-| 1 | 08:00:27:ef:6c:a2 | enp0s3 | TERRETA-USUARIOS |
-| 2 | 08:00:27:45:46:3f | enp0s8 | TERRETA-LAB |
-| 3 | 08:00:27:7d:f4:48 | enp0s9 | TERRETA-INVITADOS |
-| 4 | 08:00:27:8e:89:f2 | enp0s10 | TERRETA-GESTION |
+| Adaptador | Interfaz | Red |
+| --- | --- | --- |
+| 1 | enp0s3 | TERRETA-USUARIOS |
+| 2 | enp0s8 | TERRETA-LAB |
+| 3 | enp0s9 | TERRETA-INVITADOS |
+| 4 | enp0s10 | TERRETA-GESTION |
 
 Al inicio, `net.ipv4.ip_forward` valía 0, nftables no mostraba reglas y SSH escuchaba en el puerto 22 por IPv4 e IPv6. Edité `/etc/nftables.conf` desde la consola de VirtualBox.
 
@@ -80,15 +80,17 @@ El 27/12 comprobé que el reenvío IPv4 seguía activo tras reiniciar. FW01 pudo
 
 Añadí excepciones a las políticas iniciales. El acceso a los servicios del dominio de la tabla inferior se limita a PC01 (10.10.10.30) hacia DC01 (10.10.20.10).
 
-| Cadena | Flujo UDP | Motivo |
+| Cadena | Flujo | Motivo |
 | --- | --- | --- |
-| input | enp0s3 · 68 → 67 | Solicitudes de clientes al agente DHCP |
-| input | enp0s8 · DC01 · 67 → 67 | Respuestas al agente |
-| forward | Usuarios → DC01 · 68 → 67 | Renovación directa con el servidor |
+| forward | PC01 → DC01 · UDP 53, 88, 123, 389, 464 | DNS, Kerberos, hora, LDAP y cambio de contraseña |
+| forward | PC01 → DC01 · TCP 53, 88, 135, 389, 445, 464, 3268, 49152–65535 | DNS, Kerberos, RPC, LDAP, SMB, cambio de contraseña y catálogo global |
+| input | enp0s3 · UDP 68 → 67 | Solicitudes de clientes al agente DHCP |
+| input | enp0s8 · DC01 · UDP 67 → 67 | Respuestas al agente |
+| forward | Usuarios → DC01 · UDP 68 → 67 | Renovación directa con el servidor |
 
-![Reglas activas de nftables en FW01](../red/evidencias/54-flujos.png)
+[Configuración de FW01](../red/fw01/) · [Reglas completas](../red/fw01/nftables.conf)
 
-La captura recoge las reglas antes de la prueba. Los contadores a cero no demuestran tráfico. La [concesión en PC01](../fases/04-active-directory/evidencias/P14.md) y la [sesión de dominio](../fases/04-active-directory/evidencias/PC01.md) documentan el resultado final.
+Los contadores estaban a cero antes de probar los flujos. La [concesión en PC01](../fases/04-active-directory/evidencias/P14.md) y la [sesión de dominio](../fases/04-active-directory/evidencias/PC01.md) documentan el resultado final.
 
 ## Salida de FW01
 

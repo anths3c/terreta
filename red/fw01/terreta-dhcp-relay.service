@@ -1,0 +1,14 @@
+[Unit]
+Description=Terreta DHCP Relay
+Wants=network-online.target
+After=network-online.target nftables.service
+
+[Service]
+Type=simple
+ExecStartPre=/usr/sbin/dnsmasq --test -C /etc/dnsmasq-terreta.conf
+ExecStart=/usr/sbin/dnsmasq -k -C /etc/dnsmasq-terreta.conf
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

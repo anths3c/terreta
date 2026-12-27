@@ -2,6 +2,8 @@
 
 # Terreta · Sistemas y seguridad de un supermercado
 
+**[3 de 12 criterios cerrados](docs/requisitos.md)** · R06 Permisos NTFS → R07 GPO → R11 Alerta e investigación → R16 Vídeo.
+
 En este laboratorio doméstico he montado la red de una tienda ficticia con tres máquinas virtuales. Un PC con Windows 11 recibe su dirección de un servidor situado en otra red, encuentra el dominio e inicia sesión con una cuenta corporativa. Un firewall Ubuntu controla qué conexiones pueden cruzar entre ambas redes.
 
 **Qué demuestra el proyecto** · Administración de Windows y Linux, diagnóstico de fallos de red y delegación de permisos. Por ejemplo, he comprobado que Soporte IT puede dar de alta una cuenta de equipo en su unidad organizativa después de retirar la cuota general del dominio.
@@ -9,7 +11,7 @@ En este laboratorio doméstico he montado la red de una tienda ficticia con tres
 **Tecnologías en uso** · Windows Server 2025 · Active Directory · PowerShell · Ubuntu Server · nftables · DNS · DHCP · VirtualBox  
 **En preparación** · Wazuh para detectar cambios de grupo y Cisco Packet Tracer para simular VLAN y enlaces troncales.
 
-[Ver la concesión DHCP](fases/04-active-directory/evidencias/P14.md) · [Ver la prueba de permisos](fases/04-active-directory/evidencias/PC01.md) · [Guion del vídeo de cierre](docs/demo.md)
+[Configuración de FW01](red/fw01/) · [Ver la concesión DHCP](fases/04-active-directory/evidencias/P14.md) · [Ver la prueba de permisos](fases/04-active-directory/evidencias/PC01.md) · [Guion del vídeo de cierre](docs/demo.md)
 
 ## El caso de la tienda
 
@@ -24,7 +26,7 @@ Ya comprobé el [anidamiento de los grupos](fases/04-active-directory/evidencias
 | [Red y firewall](docs/red.md) | Cuatro redes internas. FW01 permite el tráfico de dominio de PC01 y retransmite DHCP. | Aislamiento de invitados, salida controlada a Internet y simulación 802.1Q. |
 | [Dominio y DNS](fases/04-active-directory/evidencias/PC01.md) | PC01 localizó DC01 e inició sesión en el dominio. El objeto está en Equipos. | Comprobar el canal seguro por separado. |
 | [Permisos](docs/identidad.md) | Soporte IT creó una cuenta de equipo de prueba con la cuota general a cero. | Probar lectura, escritura y acceso directo por usuario. |
-| [Detección](seguridad/README.md) | Reglas preparadas para el cambio de grupo y la revisión de miembros. | Desplegar MON01, probar las reglas y grabar la investigación. |
+| [Detección](seguridad/README.md) | Reglas para altas en ambos grupos y revisión recursiva preparadas. | Desplegar MON01, probar las reglas y grabar la investigación. |
 
 ## Las cuatro redes de la tienda
 

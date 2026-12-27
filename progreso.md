@@ -79,16 +79,23 @@
 - [x] [PC01 en Equipos y prueba de creación con cuota cero](fases/04-active-directory/evidencias/PC01.md).
 
 ## Pendiente de ejecución o evidencia
-- [ ] Confirmar retirada de PC-PRUEBA. Continuar con la carpeta de contratos y la GPO de Recepción.
-- [ ] Validar la persistencia del agente y la WAN, restringir y probar la salida de clientes.
-- [ ] Evaluar el triaje asistido y [grabar el vídeo](docs/demo.md).
+
+Confirmar la retirada de PC-PRUEBA. Prioridad del caso de contratos por orden de ejecución.
+
+- [ ] R06 · [Comprobar NTFS por ruta directa](docs/identidad.md).
+- [ ] R07 · Verificar la GPO en ambas sesiones.
+- [ ] R11 · [Validar las tres reglas, la tarea periódica y la recuperación](seguridad/README.md).
+- [ ] R16 · [Grabar el vídeo](docs/demo.md).
+
+Otras comprobaciones pendientes
+
+- [ ] R04 · Verificar el canal seguro de PC01.
+- [ ] R08 · [Probar aislamiento](docs/red.md) y [simular 802.1Q](red/packet-tracer/README.md).
+- [ ] R14 · Validar persistencia del agente y la WAN, restringir y probar salida de clientes.
+- [ ] R15 · [Medir capacidad antes del triaje asistido](docs/arquitectura.md#triaje-asistido-previsto).
 - [ ] Repetir SystemLog después de la ventana de 60 minutos.
 - [ ] Probar la recuperación de DC01 en un entorno aislado.
-- [ ] R08 · [Comprobar segmentos](docs/red.md) y [simular 802.1Q](red/packet-tracer/README.md).
-- [ ] R04 · [Comprobar el canal seguro de PC01](docs/identidad.md).
-- [ ] R06–R07 · [Comparar permisos y GPO de Jesús y Marina](docs/identidad.md).
-- [ ] R11 · [Verificar MON01 y documentar un incidente](seguridad/README.md).
-- [ ] R13 · [Validar identidad visual y PDF](seguridad/README.md).
+- [ ] R13 · Personalización del panel y PDF al final.
 
 ## Catálogo de aprendizaje
 
@@ -149,7 +156,7 @@ El [mapa de prácticas](practicas.md) incluye ampliaciones. El estado del piloto
 
 ## Seguridad y SOC
 - [ ] [P29 · Revisión de accesos](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p29.md)
-- [ ] [P30 · Triaje con Anthwatch](https://github.com/anths3c/sysadmin-security-lab/blob/main/practicas/p30.md)
+- [ ] [P30 · Investigación de una alerta de contratos](seguridad/README.md)
 
 
 </details>

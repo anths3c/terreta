@@ -1,48 +1,79 @@
-# MON01 · Seguimiento de permisos de recepción
+# MON01 · Detección de cambios de acceso a contratos
 
-**Estado** · Diseño y archivos para desplegar. Sin alertas observadas ni incidente cerrado.
+**Estado** · Reglas y tarea preparadas. Sin despliegue confirmado en DC01 o MON01. R11 sigue abierto.
 
-## Servicio e identidad visual
+La [política de acceso](../docs/identidad.md) prevé dar lectura a DL_Contratos_Lectura. GG_Recepcion es una vía de entrada. Una persona también podría entrar directamente o a través de otro grupo. Por eso se vigilan tanto las altas como la composición recursiva del grupo que figurará en la ACL.
 
-En MON01 (10.10.99.10) instalar un Wazuh propio con gestor, indexador y dashboard. Registrar versión, agentes DC01 y PC01 y hora de cada sistema. Mantener certificados, credenciales, reglas y almacenamiento independientes de Anthwatch. Verificar un evento reciente de cada agente antes del ejercicio.
+## Cobertura
+
+| Regla | Origen | Qué revela |
+| --- | --- | --- |
+| 110901 | Revisión cada cinco minutos | Miembro final fuera de la lista permitida en DL_Contratos_Lectura |
+| 110902 | 4728 sobre GG_Recepcion | Alta en el grupo global, con actor y SID añadido |
+| 110903 | 4732 sobre DL_Contratos_Lectura | Alta directa de una cuenta o de un grupo en el grupo local de dominio |
+
+Las altas autorizadas también generan eventos. El script recursivo no reconstruye el camino de anidamiento. Un grupo vacío añadido al grupo local genera 4732 aunque no incorpore usuarios. Una pertenencia fugaz en un tercer grupo puede escapar a la revisión. Para verificar acceso real hay que comprobar la ACL y abrir la ruta con una sesión nueva.
+
+## Regla 110902
+
+Se conserva la señal de alta en Recepción para investigar quién realizó el cambio. La nueva regla 110903 cubre las altas en el grupo local de dominio. Consultar los eventos de baja 4729 y 4733 para reconstruir la recuperación.
+
+## Prueba local de los filtros
+
+Ejecutar `python3 seguridad/probar_campos.py` desde la raíz. Los 11 casos sintéticos comprueban los patrones de campos con Python y reglas padre preseleccionadas. La decodificación, la correlación y la recepción de alertas requieren Wazuh.
+
+## Despliegue previsto
+
+1. En MON01 (10.10.99.10), registrar versión de Wazuh, agentes, sincronización horaria y un evento reciente de DC01 y PC01. En DC01 auditar cambios correctos de grupos de seguridad. Verificar una sola suscripción Security por EventChannel que incluya 4728, 4729, 4732 y 4733.
+2. Comprobar que los tres identificadores están libres. Contrastar las reglas padre 60141 y 60144 con el [conjunto de Wazuh 4.14.0](https://github.com/wazuh/wazuh/blob/v4.14.0/ruleset/rules/0580-win-security_rules.xml#L422-L462) y con la versión instalada. Confirmar los nombres de campos y el dominio del grupo en los eventos de DC01.
+3. Copiar [terreta_rules.xml](terreta_rules.xml) a /var/ossec/etc/rules/. Validar con `/var/ossec/bin/wazuh-analysisd -t`. En `/var/ossec/bin/wazuh-logtest` enviar por separado estas dos entradas sintéticas. Solo la segunda debe generar 110901.
+
+```json
+{"terreta_event":"allowed_member","group_name":"DL_Contratos_Lectura","account":"jesus.verdejo"}
+{"terreta_event":"unexpected_member","group_name":"DL_Contratos_Lectura","account":"marina.sierra"}
+```
+
+4. Probar también eventos reales del canal Security antes de aceptar las reglas de Windows. Tras validar, reiniciar wazuh-manager. Si falla, retirar el archivo añadido y restaurar el servicio.
+
+## Revisión periódica en DC01
+
+Preparar estas rutas desde Windows PowerShell 5.1 elevado. Revisar la herencia antes de registrar la tarea. NETWORK SERVICE (S-1-5-20) necesita leer el script y los grupos, y escribir en la carpeta de auditoría. Solo administradores y SYSTEM deben poder modificar el código. Restringir los registros al servicio, al agente y a los administradores. No conceder permisos de modificación en AD.
+
+- Copiar [revisar-grupo.ps1](revisar-grupo.ps1) a `C:\Program Files\Terreta\revisar-grupo.ps1`. Crear `C:\Terreta\Auditoria` y comprobar sus permisos con icacls.
+- Ejecutar una revisión inicial. Verificar que aparece Jesús en grupos.jsonl. Integrar [agente-dc01.xml](agente-dc01.xml) en ossec_config del agente, reiniciar WazuhSvc y confirmar lectura de nuevas líneas.
+- Desde la carpeta seguridad, revisar y registrar [la tarea](registrar-revision.ps1). Evitar duplicados. Si la directiva exige firma, firmar los archivos antes de ejecutarlos.
+
+```powershell
+.\registrar-revision.ps1 -WhatIf
+.\registrar-revision.ps1
+Get-ScheduledTaskInfo -TaskName Terreta-RevisionContratos
+Get-Content 'C:\Terreta\Auditoria\grupos.jsonl' -Tail 5
+```
+
+Confirmar dos ejecuciones consecutivas con resultado 0, horas UTC distintas y próxima ejecución prevista. Repetir tras reiniciar. Una consulta fallida o un grupo vacío provocan error. Revisar el historial de la tarea si faltan registros. Cada revisión puede repetir una alerta mientras persista el desvío. Definir rotación y retención antes de dejar el servicio en marcha. Para retirar la programación usar `Unregister-ScheduledTask -TaskName Terreta-RevisionContratos` y confirmar la identidad de la tarea.
+
+## Pruebas de R11
+
+Ejecutar cada caso por separado, con objetos de laboratorio. Registrar el estado inicial y revertir cada alta incluso si la alerta falla.
+
+| Cambio | Señal inmediata prevista | Revisión posterior prevista |
+| --- | --- | --- |
+| Solo Jesús autorizado | Ninguna alta nueva | Sin 110901 |
+| Marina en GG_Recepcion | 110902 | 110901 para Marina |
+| Marina directamente en DL_Contratos_Lectura | 110903 | 110901 para Marina |
+| Anidar en DL_Contratos_Lectura un grupo de prueba que contiene a Marina | 110903 para el grupo | 110901 para Marina |
+| Alta en un grupo ajeno sin relación con contratos | Ninguna de las dos reglas de alta | Sin cambio |
+| Retirar cada alta | 4729 o 4733, sin 110902 ni 110903 | Tras restaurar la línea base, solo Jesús |
+
+Anotar hora UTC, actor, grupo, miembro, alerta, acción y comprobación posterior. Contrastar el acceso de ambos usuarios en PC01 antes del cambio, durante la prueba y tras renovar sesiones. Guardar la evidencia en [incidencias](../incidencias/README.md) y preparar el [vídeo](../docs/demo.md). Un alta no acredita una lectura.
+
+## Presentación final
+
+R13 queda para después de verificar la recuperación y grabar el vídeo.
 
 ![Logotipo para el panel](logo-panel.png)
 
 1. En gestión, publicar [logo](logo-panel.png) y [favicon](favicon.png) por HTTPS en un servidor estático interno. El ejemplo usa la consola de gestión en 10.10.99.20 con nombre marca.ad.terreta.es. Configurar resolución y confianza del certificado en MON01 y en el navegador. Comprobar respuesta 200 sin redirecciones. Limitar el acceso a gestión.
 2. En la instalación por paquetes de MON01 guardar una copia de `/etc/wazuh-dashboard/opensearch_dashboards.yml`. Integrar [panel.yml](panel.yml) con la configuración existente según la [guía de la versión instalada](https://documentation.wazuh.com/current/user-manual/wazuh-dashboard/custom-branding.html). Conservar autenticación y TLS. Reiniciar `wazuh-dashboard` y comprobar acceso, carga, cabecera, título y favicon en una ventana privada.
 3. En versiones con **Dashboard management → App Settings → Configuration → Custom branding**, activar personalización, cargar [imagen de informe](informe.png) en `customization.logo.reports`, definir `customization.reports.header` como «Terreta · Seguridad» y `customization.reports.footer` como «Tienda piloto · Uso interno». Si la versión cambia, registrar el mecanismo equivalente antes de marcar la prueba. Exportar un PDF de prueba y comprobar visualmente sus tres elementos. Guardar capturas del panel y una página anonimizada del informe.
-4. Si el panel falla, restaurar la copia, reiniciar y revertir los ajustes de informes. No aplicar estos archivos en Anthwatch.
-
-## Regla 110902
-
-**Alta en GG_Recepcion.** La [regla propuesta](terreta_rules.xml) busca el evento 4728 para ese grupo global de seguridad. Debe avisar de cualquier alta, incluso una autorizada. El registro aporta la hora del cambio, el SID del miembro y la cuenta que lo ejecutó. La cuenta puede ser compartida o de servicio, así que hay que verificar la atribución.
-
-### Preparación y prueba en MON01
-
-1. En DC01 comprobar que la auditoría de administración de grupos de seguridad registra los aciertos. Verificar que el agente recoge el canal Security por EventChannel y que su consulta incluye 4728 y 4729. Evitar duplicar la recogida. El fragmento `agente-dc01.xml` solo cubre el registro del script.
-2. Confirmar que 110901 y 110902 están libres y revisar la regla padre en la versión instalada. En [Wazuh 4.14.0](https://github.com/wazuh/wazuh/blob/v4.14.0/ruleset/rules/0580-win-security_rules.xml#L422-L431), 60141 incluye el evento 4728. Verificar los campos decodificados con un evento de DC01 antes de dar por válida la integración.
-3. Instalar el archivo de reglas como se indica abajo. Con el script detenido, comprobar en el ejercicio que el alta de Marina genera `rule.id:110902 AND agent.name:DC01`. Comparar la hora del evento original con la recepción de la alerta y resolver el SID del miembro en AD.
-4. Como controles negativos, probar un 4728 de otro grupo y la retirada del miembro (4729). Ninguno debe disparar 110902. Registrar los resultados antes de cerrar el ejercicio.
-
-La revisión bajo demanda complementa la alerta. Si el alta y la retirada ocurren entre dos revisiones, el script puede no observar el cambio. [Eventos de auditoría de grupos en Windows](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/appendix-l--events-to-monitor).
-
-## Regla 110901 · Miembro inesperado de GG_Recepcion
-
-La [política del piloto](../docs/identidad.md) permite solo a jesus.verdejo. La comprobación se ejecuta bajo demanda y detecta el estado observado, sin atribuir el cambio a una persona.
-
-1. En DC01 crear el directorio y el archivo de registro ejecutando [revisar-grupo.ps1](revisar-grupo.ps1) con el módulo ActiveDirectory. Integrar [agente-dc01.xml](agente-dc01.xml) dentro de ossec_config del agente. Reiniciar WazuhSvc y confirmar lectura del archivo.
-2. En MON01 verificar que el ID esté libre. Copiar [terreta_rules.xml](terreta_rules.xml) a `/var/ossec/etc/rules/`. Validar con `/var/ossec/bin/wazuh-analysisd -t`. En `/var/ossec/bin/wazuh-logtest` enviar por separado estas **entradas sintéticas**:
-
-```json
-{"terreta_event":"allowed_member","group_name":"GG_Recepcion","account":"jesus.verdejo"}
-{"terreta_event":"unexpected_member","group_name":"GG_Recepcion","account":"marina.sierra"}
-```
-
-Solo la segunda debe disparar 110901. Tras validar, reiniciar wazuh-manager. Si falla, retirar el archivo añadido y restaurar el servicio. [Referencia de reglas](https://documentation.wazuh.com/current/user-manual/ruleset/rules/custom.html).
-
-## Ejercicio pendiente · Acceso fuera de perfil
-
-- Confirmar que Marina no pertenece al grupo y que la carpeta le deniega acceso. Ejecutar el script y registrar la hora UTC. Verificar que se auditan cambios correctos en grupos de seguridad.
-- Con una cuenta de laboratorio autorizada, añadir temporalmente a marina.sierra al grupo global GG_Recepcion. Comprobar primero la alerta 110902 sin ejecutar el script. Después repetir el script y buscar `rule.id:110901 AND agent.name:DC01`. Contrastar el miembro y la hora con el evento de seguridad 4728 de DC01. Un inicio de sesión nuevo en PC01 permite comprobar la lectura efectiva. Distinguir acceso posible de lectura observada.
-- Incluso si falla la alerta, retirar de inmediato la pertenencia añadida. Revisar el evento 4729, cerrar la sesión de Marina, volver a entrar y repetir ambas pruebas de permisos y el script. Conservar evidencia positiva de la restauración.
-- Abrir un registro en [incidencias](../incidencias/README.md) solo con resultados reales. Incluir cronología UTC, ID de alerta, eventos correlacionados, actor si consta, alcance, acción correctiva, resultado y limitaciones. Clasificar como ejercicio controlado. Si falta telemetría, documentar la brecha sin dar por cerrado el criterio.
+4. Si el panel falla, restaurar la copia, reiniciar y revertir los ajustes de informes.

@@ -18,10 +18,10 @@ flowchart TD
 | --- | --- | --- |
 | DC01 | Windows Server 2025 Standard Evaluation, AD DS, DNS y DHCP | 4 GiB |
 | PC01 | Windows 11 Pro, puesto de recepción y carpeta NTFS de prueba | 4 GiB |
-| MON01 | Ubuntu Server, Wazuh dedicado con gestor, indexador y panel | 14 GiB estimados con IA local |
+| MON01 | Ubuntu Server, Wazuh dedicado con gestor, indexador y panel | Pendiente de medición |
 | FW01 | Ubuntu Server, cuatro interfaces internas, rutas y filtrado | 2 GiB |
 
-El router es una dependencia de la segmentación. Conectar dos redes internas distintas sin enrutarlas impediría unir PC01 al dominio. Solo FW01 tiene adaptador NAT. Se prevé una consola temporal de gestión para MON01. No se conectan interfaces al entorno Anthwatch. El anfitrión dispone de 32 GiB.
+El router es una dependencia de la segmentación. Conectar dos redes internas distintas sin enrutarlas impediría unir PC01 al dominio. Solo FW01 tiene adaptador NAT. Se prevé una consola temporal de gestión para MON01. El anfitrión dispone de 32 GiB.
 
 ## Decisiones
 
@@ -32,4 +32,14 @@ El router es una dependencia de la segmentación. Conectar dos redes internas di
 
 ## Triaje asistido previsto
 
-En MON01 se evaluará un asistente local con Python, Ollama y Qwen3 4B. Recuperará fragmentos de la política de acceso para contrastarlos con la alerta. Solo tendrá acceso de lectura. El analista verificará las evidencias y decidirá cualquier cambio en AD. Medir consumo y latencia junto a Wazuh y comprobar qué responde cuando falta información.
+Primero se medirá Wazuh sin modelo local. DC01, PC01 y FW01 suman 10 GiB asignados. Reservar otros 14 GiB para MON01 dejaría 8 GiB nominales para el anfitrión y la virtualización. La cifra es una hipótesis de prueba.
+
+| Escenario | Medir en cada ejecución |
+| --- | --- |
+| Anfitrión y tres VM actuales | RAM disponible, CPU y paginación |
+| MON01 con Wazuh y dos agentes | Consumo en reposo y durante el ejercicio, retraso entre evento y alerta |
+| Prueba opcional de triaje local | Mismos indicadores, latencia de respuesta y tiempos de espera agotados |
+
+Usar la misma secuencia de eventos y registrar tres repeticiones por escenario. En el anfitrión consultar el Administrador de tareas y en Ubuntu usar `free -h` y `vmstat 1`. Si aumenta la paginación de forma sostenida, se pierden eventos o se retrasa la detección, separar las cargas. La detección debe funcionar de manera autónoma.
+
+El asistente de solo lectura contrastaría alertas con la política de acceso. La decisión y cualquier cambio en AD corresponden al analista. Falta medir la capacidad antes de elegir modelo y asignar memoria.
